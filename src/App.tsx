@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { ArrowLeft, LogOut, Settings, WifiOff, X } from "lucide-react";
 import { Mascot, Wordmark } from "./components/brand/Mascot";
 import { HowToPlay } from "./components/game/HowToPlay";
+import { OnlineRules } from "./components/game/Rules";
+import { SetupSummary } from "./components/game/SetupControls";
 import { AvatarDefs } from "./components/ui/Avatar";
 import { Button, IconButton } from "./components/ui/Button";
 import { LanguageToggle } from "./components/ui/LanguageToggle";
@@ -190,6 +192,14 @@ export default function App() {
           minPlayers={Math.max(3, count)}
           pending={pending}
           completeLabel="save"
+          rules={
+            <OnlineRules
+              settings={settings}
+              locale={locale}
+              onChange={setSettings}
+            />
+          }
+          summary={<SetupSummary settings={settings} locale={locale} />}
           onComplete={() =>
             act(async () => {
               await api.saveSettings(roomCode, { ...settings, locale });
@@ -257,6 +267,14 @@ export default function App() {
         onNickname={setNickname}
         pending={pending}
         completeLabel="createButton"
+        rules={
+          <OnlineRules
+            settings={settings}
+            locale={locale}
+            onChange={setSettings}
+          />
+        }
+        summary={<SetupSummary settings={settings} locale={locale} />}
         onComplete={() => {
           if (!configured) return go("config");
           act(async () =>

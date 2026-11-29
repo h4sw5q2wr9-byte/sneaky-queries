@@ -5,21 +5,32 @@ import { format, translate } from "../lib/i18n";
 import type { StringKey } from "../lib/i18n";
 import {
   allLocalAnswered,
-  discussLocalRound,
+  currentSet,
   freshLocalGame,
   LOCAL_STORAGE_KEY,
   LocalGameError,
   localMembers,
+  MAX_WORD_ANSWER,
+  questionFor,
+  recordAccusation,
   resetLocalSetup,
   restoreLocalGame,
-  revealLocalRound,
+  revealAnswers,
+  showNextAnswer,
   startLocalRound,
+  startVote,
   submitLocalAnswer,
 } from "../lib/local";
+import { markSeen, readSeen } from "../lib/seen";
 import type { LocalGame, LocalPhase } from "../lib/local";
 import type { Locale } from "../lib/types";
 import { sound } from "../lib/sound";
-import { RoundDiscussion, RoundReveal } from "../components/game/RoundResults";
+import { LocalRules, LocalSummary } from "../components/game/Rules";
+import {
+  AnswerReveal,
+  PointVote,
+  VerdictReveal,
+} from "../components/game/RoundFlow";
 import { SecretCard } from "../components/game/SecretCard";
 import { Avatar } from "../components/ui/Avatar";
 import { Button, IconButton } from "../components/ui/Button";
@@ -132,17 +143,22 @@ export function PassPlay({
     setHandoff(false);
   }
   const roundLabel = `${t("round")} ${game.round}`;
-  const results = Object.fromEntries(
-    players.map(([uid, m]) => [
-      uid,
-      { nickname: m.nickname, answer: game.answers[uid] },
-    ]),
-  );
-  const slots = Object.fromEntries(players.map(([uid, m]) => [uid, m.slot]));
+  const roster = players.map(([id, m]) => ({
+    id,
+    name: m.nickname,
+    slot: m.slot,
+  }));
+  const set = currentSet(game);
+  const texts = set?.[game.settings.locale];
   const replay = () =>
-    apply(() =>
-      startLocalRound({ ...game, settings: { ...game.settings, locale } }),
-    );
+    apply(() => {
+      const next = startLocalRound(
+        { ...game, settings: { ...game.settings, locale } },
+        readSeen(),
+      );
+      markSeen(next.current!.setId);
+      return next;
+    });
 
   let content: ReactNode;
   if (game.phase === "setup")
@@ -161,6 +177,19 @@ export function PassPlay({
         }
         onComplete={replay}
         completeLabel="localStart"
+        rules={
+          <LocalRules
+            settings={game.settings}
+            locale={locale}
+            onChange={(settings) => commit({ ...game, settings })}
+          />
+        }
+        summary={
+          <LocalSummary
+            settings={{ ...game.settings, locale }}
+            locale={locale}
+          />
+        }
         onFresh={
           game.names.some((n) => n.trim())
             ? () => {
@@ -209,9 +238,10 @@ export function PassPlay({
           slot={player.slot}
           coverTitle={t("localCoverTitle").replace("{name}", player.nickname)}
           coverSub={t("localCoverSub")}
-          question={
-            revealed ? game.vault!.assignments[selected].question : null
-          }
+          question={revealed ? questionFor(game, selected) : null}
+          answerType={set?.type ?? "word"}
+          maxLength={MAX_WORD_ANSWER}
+          players={roster}
           revealed={revealed}
           onReveal={() => setRevealed(true)}
           onHide={() => setRevealed(false)}
@@ -239,7 +269,7 @@ export function PassPlay({
           dock={
             <Button
               disabled={!allDone}
-              onClick={() => apply(() => discussLocalRound(game))}
+              onClick={() => apply(() => revealAnswers(game))}
             >
               {t("localContinue")}
               <ArrowRight size={19} />
@@ -335,27 +365,45 @@ export function PassPlay({
           />
         </Screen>
       );
-  } else if (game.phase === "discussion")
+  } else if (game.phase === "answers" && set && texts && game.current)
     content = (
-      <RoundDiscussion
+      <AnswerReveal
         locale={locale}
         round={game.round}
-        original={game.vault!.original}
-        answers={results}
-        slots={slots}
-        onReveal={() => apply(() => revealLocalRound(game))}
+        question={texts.normal}
+        type={set.type}
+        players={roster}
+        answers={game.current.order.map((id) => ({
+          ...roster.find((p) => p.id === id)!,
+          answer: game.answers[id],
+        }))}
+        shown={game.current.shown}
+        onNext={() => commit(showNextAnswer(game))}
+        onShowAll={() => commit(showNextAnswer(game, true))}
+        onVote={() => apply(() => startVote(game))}
       />
     );
-  else
+  else if (game.phase === "vote")
     content = (
-      <RoundReveal
-        key={game.vault!.roundId}
+      <PointVote
+        locale={locale}
+        players={roster}
+        onAccuse={(id) => apply(() => recordAccusation(game, id))}
+      />
+    );
+  else if (set && texts && game.current)
+    content = (
+      <VerdictReveal
+        key={game.current.id}
         locale={locale}
         round={game.round}
-        original={game.vault!.original}
-        answers={results}
-        impostors={game.vault!.impostors}
-        slots={slots}
+        normalQuestion={texts.normal}
+        impostorQuestion={texts.impostor}
+        type={set.type}
+        players={roster}
+        impostors={game.current.impostors}
+        answers={game.answers}
+        accused={game.current.accused ?? "tie"}
         onReplay={replay}
         onSetup={() => apply(() => resetLocalSetup(game))}
       />

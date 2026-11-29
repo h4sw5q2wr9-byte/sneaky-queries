@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { questions } from "../../src/data/questions";
+import { questionSets, topicGroups } from "../../src/data/sets";
 import {
+  answerPrivate,
   choosePrivate,
   expectScreenFit,
   fillLocalNames,
@@ -10,6 +11,8 @@ import {
   submitPrivate,
   text,
 } from "./helpers";
+
+const LONG = "A long answer that fills the whole note";
 
 test("Pass & Play completes private turns, safe refresh, discussion, reveal and replay without Firebase", async ({
   page,
@@ -80,7 +83,7 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
     .click();
   await expect(page.locator(".name-card")).toHaveCount(3);
   await expect(
-    page.getByRole("button", { name: "Continue to discussion", exact: true }),
+    page.getByRole("button", { name: "Reveal the answers", exact: true }),
   ).toBeDisabled();
   await page.screenshot({
     path: "test-results/passplay-cards-mobile.png",
@@ -91,16 +94,15 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
     "animation-name",
     "cardTurn",
   );
-  await page
-    .getByRole("textbox", { name: "Your answer" })
-    .fill("Unsubmitted private draft");
+  await answerPrivate(page, "Unsubmitted private draft");
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Who’s next?", exact: true }),
   ).toBeVisible();
   await expect(page.locator(".question")).toHaveCount(0);
   expect(await choosePrivate(page, "Alice")).toBe(first);
-  await expect(page.getByRole("textbox", { name: "Your answer" })).toHaveValue(
+  // The unsubmitted draft is gone (word or number field).
+  await expect(page.locator(".answer-note :is(textarea, input)")).toHaveValue(
     "",
   );
   await page.evaluate(() => {
@@ -135,20 +137,36 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
   await submitPrivate(page, "My homework");
   await expect(page.locator(".name-card.answered")).toHaveCount(3);
   await page
-    .getByRole("button", { name: "Continue to discussion", exact: true })
+    .getByRole("button", { name: "Reveal the answers", exact: true })
     .click();
   const original = (await page
     .locator(".original-panel .question")
     .textContent())!;
   expect(Object.values(seen).filter((q) => q === original)).toHaveLength(2);
-  await expect(page.locator(".answer-card")).toHaveCount(3);
-  await page
-    .getByRole("button", { name: "Reveal the impostors", exact: true })
-    .click();
-  await expect(page.locator(".impostor-card")).toHaveCount(1);
   const impostor = Object.keys(seen).find((name) => seen[name] !== original)!;
-  await expect(page.locator(".impostor-card h2")).toHaveText(impostor);
+  // Answers flip in one at a time.
+  await expect(page.locator(".answer-card")).toHaveCount(0);
+  await page.getByRole("button", { name: /Next answer/ }).click();
+  await expect(page.locator(".answer-card")).toHaveCount(1);
+  await page.getByRole("button", { name: /Next answer/ }).click();
+  await page.getByRole("button", { name: /Next answer/ }).click();
+  await expect(page.locator(".answer-card")).toHaveCount(3);
+  // The reveal progress survives a refresh (back online: no offline cache yet).
+  await context.setOffline(false);
+  await page.reload();
+  await expect(page.locator(".answer-card")).toHaveCount(3);
+  await page.getByRole("button", { name: "Time to vote", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start the countdown", exact: true })
+    .click();
+  await page
+    .getByRole("group", { name: "Who got the most fingers?" })
+    .getByRole("button", { name: impostor, exact: true })
+    .click({ timeout: 8000 });
+  await expect(page.getByRole("heading", { name: "Caught!" })).toBeVisible();
+  await expect(page.locator(".impostor-person h2")).toHaveText(impostor);
   await expect(page.locator(".revealed-question")).toHaveText(seen[impostor]);
+  await expect(page.locator(".normal-card p")).toHaveText(original);
   await page.screenshot({
     path: "test-results/passplay-reveal-mobile.png",
     animations: "disabled",
@@ -201,30 +219,35 @@ test("Pass & Play has one language choice, seven players, paged reveals and Dutc
     await submitPrivate(page, `Antwoord van ${name}`, "nl");
   }
   await page
-    .getByRole("button", { name: "Verder naar de discussie", exact: true })
+    .getByRole("button", { name: "Onthul de antwoorden", exact: true })
     .click();
   const original = (await page
     .locator(".original-panel .question")
     .textContent())!;
-  expect(questions.nl.some((q) => q.original === original)).toBe(true);
+  expect(questionSets.some((q) => q.nl.normal === original && q.en)).toBe(true);
+  // All three impostors share one impostor question.
+  const others = Object.values(seen).filter((q) => q !== original);
   expect(Object.values(seen).filter((q) => q === original)).toHaveLength(4);
-  await expect(page.locator(".answer-card")).toHaveCount(4);
+  expect(others).toHaveLength(3);
+  expect(new Set(others).size).toBe(1);
+  await page.getByRole("button", { name: /Volgend antwoord/ }).click();
+  await page.getByRole("button", { name: "Toon alles", exact: true }).click();
+  await expect(page.locator(".answer-card")).toHaveCount(7);
   await page
-    .getByRole("button", { name: "Volgende pagina", exact: true })
+    .getByRole("button", { name: "Tijd om te stemmen", exact: true })
     .click();
-  await expect(page.locator(".answer-card")).toHaveCount(3);
   await page
-    .getByRole("button", { name: "Onthul de impostors", exact: true })
+    .getByRole("button", { name: "Start het aftellen", exact: true })
     .click();
-  const variants = [];
-  for (let i = 0; i < 3; i++) {
-    variants.push(await page.locator(".revealed-question").textContent());
-    if (i < 2)
-      await page
-        .getByRole("button", { name: "Volgende pagina", exact: true })
-        .click();
-  }
-  expect(new Set(variants).size).toBe(3);
+  await page
+    .getByRole("button", { name: "Gelijkspel", exact: true })
+    .click({ timeout: 8000 });
+  await expect(page.getByText("Te close om te beslissen!")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Ze zijn ontsnapt!" }),
+  ).toBeVisible({ timeout: 4000 });
+  await expect(page.locator(".impostor-person")).toHaveCount(3);
+  await expect(page.locator(".revealed-question")).toHaveText(others[0]);
   await page
     .getByRole("button", { name: "Instellingen wijzigen", exact: true })
     .click();
@@ -280,13 +303,19 @@ for (const size of [
     await page
       .getByRole("button", { name: t("passPlay"), exact: true })
       .click();
-    await expectScreenFit(page);
+    await expectScreenFit(page, size.height < 600);
     const names = Array.from({ length: 10 }, (_, i) => `Player ${i + 1}`);
     await fillLocalNames(page, names, size.lang);
     await expectScreenFit(page);
     await localOptions(page, size.lang);
-    // The tiniest phones may scroll the category list inside its own region.
+    // The tiniest phones may scroll the rules inside their own region.
     await expectScreenFit(page, size.height < 600);
+    // Keep only the food/party/music topic: its approved sets are all word
+    // questions, which this keyboard test needs.
+    for (const group of topicGroups.filter((g) => g.id !== "fun"))
+      await page
+        .getByRole("button", { name: group[size.lang], exact: true })
+        .click();
     await page.screenshot({
       path: `test-results/setup-${size.width}.png`,
       animations: "disabled",
@@ -309,7 +338,7 @@ for (const size of [
     await expectScreenFit(page);
     await page
       .getByRole("textbox", { name: t("answerLabel"), exact: true })
-      .fill("A very long answer ".repeat(8));
+      .fill(LONG);
     await expectScreenFit(page, true);
     await page.screenshot({
       path: `test-results/question-${size.width}.png`,
@@ -379,5 +408,49 @@ for (const size of [
     await expectScreenFit(page, true);
     await expect(
       page.getByRole("textbox", { name: t("answerLabel"), exact: true }),
-    ).toHaveValue("A very long answer ".repeat(8));
+    ).toHaveValue(LONG);
+    // Finish the round and check the shared reveal, vote and verdict screens.
+    await page
+      .getByRole("button", { name: t("lockAnswer"), exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: t("localBackToCards"), exact: true })
+      .click();
+    for (const name of names.slice(0, 9)) {
+      await choosePrivate(page, name, size.lang);
+      await submitPrivate(page, `Answer ${name}`, size.lang);
+    }
+    await page
+      .getByRole("button", { name: t("localContinue"), exact: true })
+      .click();
+    await expectScreenFit(page);
+    await page
+      .getByRole("button", { name: new RegExp(t("nextAnswer")) })
+      .click();
+    await page.getByRole("button", { name: t("showAll"), exact: true }).click();
+    await expectScreenFit(page, true);
+    await page.screenshot({
+      path: `test-results/answers-${size.width}.png`,
+      animations: "disabled",
+    });
+    await page.getByRole("button", { name: t("toVote"), exact: true }).click();
+    await expectScreenFit(page);
+    await page
+      .getByRole("button", { name: t("startCountdown"), exact: true })
+      .click();
+    await expect(
+      page.getByRole("group", { name: t("whoAccused") }),
+    ).toBeVisible({ timeout: 8000 });
+    await expectScreenFit(page);
+    await page
+      .getByRole("button", { name: t("tieButton"), exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: t("escapedTitle") }),
+    ).toBeVisible();
+    await expectScreenFit(page, true);
+    await page.screenshot({
+      path: `test-results/verdict-${size.width}.png`,
+      animations: "disabled",
+    });
   });

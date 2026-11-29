@@ -87,30 +87,78 @@ export async function choosePrivate(
   await expect(page.locator(".question")).toBeVisible();
   return (await page.locator(".question").textContent())!;
 }
+/** Answer the open private question, whatever its answer type. */
+export async function answerPrivate(
+  page: Page,
+  answer: string,
+  locale: Locale = "en",
+) {
+  const picker = page.getByRole("radiogroup", {
+    name: text(locale, "playerLabel"),
+  });
+  const number = page.getByRole("textbox", {
+    name: text(locale, "numberLabel"),
+    exact: true,
+  });
+  if (await picker.count()) {
+    await picker.getByRole("radio").first().click();
+    return "player";
+  }
+  if (await number.count()) {
+    await number.fill(String(answer.length));
+    return "number";
+  }
+  await page
+    .getByRole("textbox", { name: text(locale, "answerLabel"), exact: true })
+    .fill(answer);
+  return "word";
+}
 export async function submitPrivate(
   page: Page,
   answer: string,
   locale: Locale = "en",
 ) {
-  await page
-    .getByRole("textbox", { name: text(locale, "answerLabel"), exact: true })
-    .fill(answer);
+  await answerPrivate(page, answer, locale);
   await page
     .getByRole("button", { name: text(locale, "lockAnswer"), exact: true })
     .click();
   await expect(page.locator(".question")).toHaveCount(0);
-  await expect(
-    page.getByRole("textbox", {
-      name: text(locale, "answerLabel"),
-      exact: true,
-    }),
-  ).toHaveCount(0);
+  await expect(page.locator(".answer-note")).toHaveCount(0);
   await page
     .getByRole("button", {
       name: text(locale, "localBackToCards"),
       exact: true,
     })
     .click();
+}
+/** From the name cards: reveal every answer, count down and record a vote. */
+export async function revealAndAccuse(
+  page: Page,
+  accused: string | "tie",
+  locale: Locale = "en",
+) {
+  await page
+    .getByRole("button", { name: text(locale, "localContinue"), exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: new RegExp(text(locale, "nextAnswer")) })
+    .click();
+  await page
+    .getByRole("button", { name: text(locale, "showAll"), exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: text(locale, "toVote"), exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: text(locale, "startCountdown"), exact: true })
+    .click();
+  const group = page.getByRole("group", { name: text(locale, "whoAccused") });
+  await expect(group).toBeVisible({ timeout: 8000 });
+  if (accused === "tie")
+    await page
+      .getByRole("button", { name: text(locale, "tieButton"), exact: true })
+      .click();
+  else await group.getByRole("button", { name: accused, exact: true }).click();
 }
 export async function revealOnline(page: Page, locale: Locale = "en") {
   await expect(

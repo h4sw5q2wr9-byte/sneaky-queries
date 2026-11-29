@@ -53,7 +53,7 @@ export function ImpostorPicker({
   locale,
   onChange,
 }: {
-  settings: Settings;
+  settings: { capacity: number; impostors: ImpostorSetting };
   locale: Locale;
   onChange: (value: ImpostorSetting) => void;
 }) {
