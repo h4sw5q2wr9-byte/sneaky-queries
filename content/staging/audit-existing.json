@@ -1,0 +1,909 @@
+{
+  "batch": "audit-existing",
+  "source": "content/inbox/audit-existing.tsv",
+  "questions": [
+    {
+      "id": "au001",
+      "category": "friends",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waar maak je het makkelijkst nieuwe vrienden?",
+        "impostor": "Waar heb je je vreemdste vriend ontmoet?"
+      },
+      "en": {
+        "normal": "Where do you make new friends most easily?",
+        "impostor": "Where did you meet your weirdest friend?"
+      },
+      "notes": "Reworked from social-002",
+      "warnings": []
+    },
+    {
+      "id": "au002",
+      "category": "friends",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Wat maakt iemand een goede huisgenoot?",
+        "impostor": "Wat maakt iemand een goede reisbuddy?"
+      },
+      "en": {
+        "normal": "What makes someone a great roommate?",
+        "impostor": "What makes someone a great travel buddy?"
+      },
+      "notes": "Reworked from social-003",
+      "warnings": []
+    },
+    {
+      "id": "au003",
+      "category": "friends",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat neem je mee als je bij een vriend op bezoek gaat?",
+        "impostor": "Wat neem je mee naar een verjaardag?"
+      },
+      "en": {
+        "normal": "What do you bring when you visit a friend?",
+        "impostor": "What do you bring to a birthday party?"
+      },
+      "notes": "Reworked from social-004",
+      "warnings": []
+    },
+    {
+      "id": "au004",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is leuk om te doen zonder geld uit te geven?",
+        "impostor": "Wat doe je op een regenachtige vrije dag?"
+      },
+      "en": {
+        "normal": "What's a fun thing to do without spending money?",
+        "impostor": "What do you do on a rainy day off?"
+      },
+      "notes": "Reworked from social-007",
+      "warnings": []
+    },
+    {
+      "id": "au005",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat zou je bij de buren lenen?",
+        "impostor": "Wat vergeet je altijd te kopen?"
+      },
+      "en": {
+        "normal": "What would you borrow from your neighbours?",
+        "impostor": "What do you always forget to buy?"
+      },
+      "notes": "Reworked from social-009",
+      "warnings": []
+    },
+    {
+      "id": "au007",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is de perfecte middernachtsnack?",
+        "impostor": "Welke snack heb je altijd in huis?"
+      },
+      "en": {
+        "normal": "What's the perfect midnight snack?",
+        "impostor": "Which snack do you always have at home?"
+      },
+      "notes": "Reworked from food-002",
+      "warnings": []
+    },
+    {
+      "id": "au008",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk drankje hoort bij een feestje?",
+        "impostor": "Wat drink je op een zonnig terras?"
+      },
+      "en": {
+        "normal": "Which drink belongs at a celebration?",
+        "impostor": "What do you drink on a sunny terrace?"
+      },
+      "notes": "Reworked from food-003",
+      "warnings": []
+    },
+    {
+      "id": "au009",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk eten is koud lekkerder?",
+        "impostor": "Welke restjes eet je zo uit de koelkast?"
+      },
+      "en": {
+        "normal": "Which food tastes better cold?",
+        "impostor": "Which leftovers do you eat straight from the fridge?"
+      },
+      "notes": "Reworked from food-004",
+      "warnings": []
+    },
+    {
+      "id": "au010",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat bestel je op een eerste date?",
+        "impostor": "Wat bestel je in een restaurant waar je nog nooit bent geweest?"
+      },
+      "en": {
+        "normal": "What would you order on a first date?",
+        "impostor": "What do you order at a restaurant you've never been to?"
+      },
+      "notes": "Reworked from food-005",
+      "warnings": []
+    },
+    {
+      "id": "au011",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat pak je altijd bij een ontbijtbuffet?",
+        "impostor": "Wat is jouw perfecte zondagsontbijt?"
+      },
+      "en": {
+        "normal": "What do you always take from a breakfast buffet?",
+        "impostor": "What's your perfect Sunday breakfast?"
+      },
+      "notes": "Reworked from food-006",
+      "warnings": []
+    },
+    {
+      "id": "au012",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Wat zit er altijd op je boterham?",
+        "impostor": "Wat doe je op een cracker?"
+      },
+      "en": {
+        "normal": "What's always on your sandwich?",
+        "impostor": "What do you put on a cracker?"
+      },
+      "notes": "Reworked from food-008",
+      "warnings": []
+    },
+    {
+      "id": "au013",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk eten deel je het liefst?",
+        "impostor": "Wat bestel je bij de borrel?"
+      },
+      "en": {
+        "normal": "What's the best food to share?",
+        "impostor": "What do you order for drinks with friends?"
+      },
+      "notes": "Reworked from food-009",
+      "warnings": []
+    },
+    {
+      "id": "au014",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Van welke geur krijg je meteen honger?",
+        "impostor": "Welke geur doet je denken aan vroeger?"
+      },
+      "en": {
+        "normal": "Which smell makes you hungry instantly?",
+        "impostor": "Which smell reminds you of your childhood?"
+      },
+      "notes": "Reworked from food-010",
+      "warnings": []
+    },
+    {
+      "id": "au015",
+      "category": "party",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is het beste feestthema?",
+        "impostor": "Als wat verkleed je je met carnaval?"
+      },
+      "en": {
+        "normal": "What's the best party theme?",
+        "impostor": "What would you dress up as for carnival?"
+      },
+      "notes": "Reworked from party-002",
+      "warnings": []
+    },
+    {
+      "id": "au018",
+      "category": "party",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een goed kostuum dat bijna geen moeite kost?",
+        "impostor": "Welk verkleedpak droeg je als kind?"
+      },
+      "en": {
+        "normal": "What's a great costume that takes almost no effort?",
+        "impostor": "What costume did you wear as a kid?"
+      },
+      "notes": "Reworked from party-009",
+      "warnings": []
+    },
+    {
+      "id": "au019",
+      "category": "dating",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een leuke activiteit voor een eerste date?",
+        "impostor": "Wat doe je op een luie zaterdag met vrienden?"
+      },
+      "en": {
+        "normal": "What's a good first date activity?",
+        "impostor": "What do you do on a lazy Saturday with friends?"
+      },
+      "notes": "Reworked from love-001",
+      "warnings": []
+    },
+    {
+      "id": "au020",
+      "category": "dating",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een schattig koosnaampje voor je partner?",
+        "impostor": "Hoe zou je een puppy noemen?"
+      },
+      "en": {
+        "normal": "What's a cute pet name for your partner?",
+        "impostor": "What would you name a puppy?"
+      },
+      "notes": "Reworked from love-002",
+      "warnings": []
+    },
+    {
+      "id": "au021",
+      "category": "dating",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een goed cadeau voor je crush?",
+        "impostor": "Wat geef je iemand die je nauwelijks kent voor z'n verjaardag?"
+      },
+      "en": {
+        "normal": "What's a good gift for someone you have a crush on?",
+        "impostor": "What do you give someone you barely know for their birthday?"
+      },
+      "notes": "Reworked from love-003",
+      "warnings": []
+    },
+    {
+      "id": "au022",
+      "category": "dating",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Wat is een green flag bij iemand die je date?",
+        "impostor": "Wat is een green flag bij een nieuwe collega?"
+      },
+      "en": {
+        "normal": "What's a green flag in someone you're dating?",
+        "impostor": "What's a green flag in a new colleague?"
+      },
+      "notes": "Reworked from love-004",
+      "warnings": []
+    },
+    {
+      "id": "au023",
+      "category": "places",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waar kijk je het liefst naar de zonsondergang?",
+        "impostor": "Waar ga je het liefst picknicken?"
+      },
+      "en": {
+        "normal": "Where would you watch the sunset?",
+        "impostor": "Where would you go for a picnic?"
+      },
+      "notes": "Reworked from love-005",
+      "warnings": []
+    },
+    {
+      "id": "au024",
+      "category": "dating",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waarmee maakt iemand indruk op je tijdens een eerste date?",
+        "impostor": "Waardoor vind je iemand nieuw meteen leuk?"
+      },
+      "en": {
+        "normal": "What impresses you on a first date?",
+        "impostor": "What makes you instantly like someone new?"
+      },
+      "notes": "Reworked from love-008",
+      "warnings": []
+    },
+    {
+      "id": "au025",
+      "category": "opinions",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welke uitvinding is het meest onderschat?",
+        "impostor": "Zonder welke uitvinding kun je niet leven?"
+      },
+      "en": {
+        "normal": "What's the most underrated invention?",
+        "impostor": "Which invention could you not live without?"
+      },
+      "notes": "Reworked from opinions-001",
+      "warnings": []
+    },
+    {
+      "id": "au026",
+      "category": "childhood",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk schoolvak vond je het leukst?",
+        "impostor": "Welk schoolvak was het nutteloost?"
+      },
+      "en": {
+        "normal": "Which school subject was your favourite?",
+        "impostor": "Which school subject was the most useless?"
+      },
+      "notes": "Reworked from opinions-002",
+      "warnings": []
+    },
+    {
+      "id": "au027",
+      "category": "opinions",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welke trend moet terugkomen?",
+        "impostor": "Aan welke trend deed je stiekem mee?"
+      },
+      "en": {
+        "normal": "Which trend should make a comeback?",
+        "impostor": "Which trend did you secretly join in on?"
+      },
+      "notes": "Reworked from opinions-003",
+      "warnings": []
+    },
+    {
+      "id": "au028",
+      "category": "opinions",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waarvoor zou je een uur in de rij staan?",
+        "impostor": "Waarvoor zou je om 6 uur 's ochtends opstaan?"
+      },
+      "en": {
+        "normal": "What would you queue for an hour for?",
+        "impostor": "What would you get up at 6 a.m. for?"
+      },
+      "notes": "Reworked from opinions-004",
+      "warnings": []
+    },
+    {
+      "id": "au029",
+      "category": "money",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat zou voor iedereen gratis moeten zijn?",
+        "impostor": "Waar betaal je met plezier te veel voor?"
+      },
+      "en": {
+        "normal": "What should be free for everyone?",
+        "impostor": "What do you happily pay too much for?"
+      },
+      "notes": "Reworked from opinions-005",
+      "warnings": []
+    },
+    {
+      "id": "au030",
+      "category": "travel",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Wat maakt een vakantie perfect?",
+        "impostor": "Wat maakt een weekend perfect?"
+      },
+      "en": {
+        "normal": "What makes a holiday perfect?",
+        "impostor": "What makes a weekend perfect?"
+      },
+      "notes": "Reworked from opinions-006",
+      "warnings": []
+    },
+    {
+      "id": "au031",
+      "category": "opinions",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk beroep verdient meer respect?",
+        "impostor": "Welk beroep zou je nooit willen doen?"
+      },
+      "en": {
+        "normal": "Which job deserves more respect?",
+        "impostor": "Which job would you never want to do?"
+      },
+      "notes": "Reworked from opinions-008",
+      "warnings": []
+    },
+    {
+      "id": "au033",
+      "category": "culture",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk fictief personage zou een geweldige vriend zijn?",
+        "impostor": "Met welk fictief personage zou je op date gaan?"
+      },
+      "en": {
+        "normal": "Which fictional character would be a great friend?",
+        "impostor": "Which fictional character would you go on a date with?"
+      },
+      "notes": "Reworked from culture-002",
+      "warnings": []
+    },
+    {
+      "id": "au034",
+      "category": "music",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk liedje hoort bij een roadtrip?",
+        "impostor": "Welk liedje draai je als je je klaarmaakt om uit te gaan?"
+      },
+      "en": {
+        "normal": "Which song belongs on a road trip?",
+        "impostor": "Which song do you play while getting ready to go out?"
+      },
+      "notes": "Reworked from culture-003",
+      "warnings": []
+    },
+    {
+      "id": "au035",
+      "category": "culture",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welke beroemdheid nodig je uit voor een etentje?",
+        "impostor": "Welke beroemdheid zou je als buur willen?"
+      },
+      "en": {
+        "normal": "Which celebrity would you invite to dinner?",
+        "impostor": "Which celebrity would you want as your neighbour?"
+      },
+      "notes": "Reworked from culture-004",
+      "warnings": []
+    },
+    {
+      "id": "au036",
+      "category": "culture",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "In welke fictieve wereld zou je willen wonen?",
+        "impostor": "In welke fictieve wereld overleef je het kortst?"
+      },
+      "en": {
+        "normal": "Which fictional world would you want to live in?",
+        "impostor": "Which fictional world would you survive the shortest in?"
+      },
+      "notes": "Reworked from culture-005",
+      "warnings": []
+    },
+    {
+      "id": "au037",
+      "category": "culture",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk spel is het leukst met vrienden?",
+        "impostor": "Bij welk spel word je veel te fanatiek?"
+      },
+      "en": {
+        "normal": "Which game is the most fun with friends?",
+        "impostor": "Which game makes you way too competitive?"
+      },
+      "notes": "Reworked from culture-006",
+      "warnings": []
+    },
+    {
+      "id": "au038",
+      "category": "culture",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welke serie verdient nog een seizoen?",
+        "impostor": "Welke serie raad je iedereen aan?"
+      },
+      "en": {
+        "normal": "Which series deserves another season?",
+        "impostor": "Which series would you recommend to anyone?"
+      },
+      "notes": "Reworked from culture-008",
+      "warnings": []
+    },
+    {
+      "id": "au039",
+      "category": "whatif",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welke superkracht is het handigst?",
+        "impostor": "Welke superkracht zou je gebruiken om mensen te foppen?"
+      },
+      "en": {
+        "normal": "Which superpower would be the most useful?",
+        "impostor": "Which superpower would you use for pranks?"
+      },
+      "notes": "Reworked from culture-009",
+      "warnings": []
+    },
+    {
+      "id": "au040",
+      "category": "skills",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is je nuttigste vaardigheid?",
+        "impostor": "Welke vaardigheid zet je op je datingprofiel?"
+      },
+      "en": {
+        "normal": "What's your most useful skill?",
+        "impostor": "Which skill would you put on your dating profile?"
+      },
+      "notes": "Reworked from person-001",
+      "warnings": []
+    },
+    {
+      "id": "au041",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Wat krijgt jou 's ochtends uit bed?",
+        "impostor": "Wat is het eerste wat je 's ochtends doet?"
+      },
+      "en": {
+        "normal": "What gets you out of bed in the morning?",
+        "impostor": "What's the first thing you do in the morning?"
+      },
+      "notes": "Reworked from person-002",
+      "warnings": []
+    },
+    {
+      "id": "au042",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat zit er altijd in je tas?",
+        "impostor": "Wat vergeet je altijd als je de deur uitgaat?"
+      },
+      "en": {
+        "normal": "What's always in your bag?",
+        "impostor": "What do you always forget when you leave the house?"
+      },
+      "notes": "Reworked from person-003",
+      "warnings": [
+        "Similar to au012 (50%): \"Wat zit er altijd op je boterham?\""
+      ]
+    },
+    {
+      "id": "au043",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat doe je het liefst op zondag?",
+        "impostor": "Wat doe je als je je ziek meldt terwijl je niet ziek bent?"
+      },
+      "en": {
+        "normal": "What do you like doing most on a Sunday?",
+        "impostor": "What do you do on a day you call in sick but aren't?"
+      },
+      "notes": "Reworked from person-005",
+      "warnings": []
+    },
+    {
+      "id": "au044",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk voorwerp red je als eerste uit een brand?",
+        "impostor": "Welk voorwerp geeft jou een veilig gevoel?"
+      },
+      "en": {
+        "normal": "Which object would you save first from a fire?",
+        "impostor": "Which object makes you feel safe?"
+      },
+      "notes": "Reworked from person-010",
+      "warnings": []
+    },
+    {
+      "id": "au045",
+      "category": "whatif",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat doe je als eerste als je onzichtbaar bent?",
+        "impostor": "Wat doe je op een dag zonder regels?"
+      },
+      "en": {
+        "normal": "What's the first thing you'd do if you were invisible?",
+        "impostor": "What would you do on a day with no rules?"
+      },
+      "notes": "Reworked from whatif-001",
+      "warnings": []
+    },
+    {
+      "id": "au046",
+      "category": "money",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat koop je als eerste als je een miljoen wint?",
+        "impostor": "Wat koop je van je eerste grote salaris?"
+      },
+      "en": {
+        "normal": "What's the first thing you'd buy if you won a million?",
+        "impostor": "What would you buy with your first big paycheque?"
+      },
+      "notes": "Reworked from whatif-002",
+      "warnings": []
+    },
+    {
+      "id": "au048",
+      "category": "whatif",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat laat je een alien als eerste zien?",
+        "impostor": "Wat laat je een toerist als eerste zien in jouw stad?"
+      },
+      "en": {
+        "normal": "What would you show an alien first?",
+        "impostor": "What would you show a tourist in your town first?"
+      },
+      "notes": "Reworked from whatif-007",
+      "warnings": []
+    },
+    {
+      "id": "au049",
+      "category": "travel",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waar vlieg je als eerste heen als je kunt vliegen?",
+        "impostor": "Waar ga je heen voor een weekendje weg?"
+      },
+      "en": {
+        "normal": "Where would you fly first if you could fly?",
+        "impostor": "Where would you go for a weekend away?"
+      },
+      "notes": "Reworked from whatif-008",
+      "warnings": []
+    },
+    {
+      "id": "au051",
+      "category": "food",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "easy",
+      "nl": {
+        "normal": "Hoeveel pizzapunten eet je normaal?",
+        "impostor": "Hoeveel pizzapunten eet je in een eetwedstrijd?"
+      },
+      "en": {
+        "normal": "How many slices of pizza do you usually eat?",
+        "impostor": "How many slices of pizza could you eat in a contest?"
+      },
+      "notes": "Reworked from numbers-002",
+      "warnings": []
+    },
+    {
+      "id": "au052",
+      "category": "dating",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Hoeveel minuten te vroeg kom je op een date?",
+        "impostor": "Hoeveel minuten ben je bezig met een outfit kiezen?"
+      },
+      "en": {
+        "normal": "How many minutes early do you arrive for a date?",
+        "impostor": "How many minutes do you spend choosing an outfit?"
+      },
+      "notes": "Reworked from numbers-003",
+      "warnings": []
+    },
+    {
+      "id": "au054",
+      "category": "party",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Met hoeveel mensen is een feestje ideaal?",
+        "impostor": "Hoeveel mensen passen er in jouw woonkamer?"
+      },
+      "en": {
+        "normal": "How many people make the ideal party?",
+        "impostor": "How many people fit in your living room?"
+      },
+      "notes": "Reworked from numbers-006",
+      "warnings": []
+    },
+    {
+      "id": "au055",
+      "category": "animals",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk dier zou de beste leraar zijn?",
+        "impostor": "Welk dier zou de beste baas zijn?"
+      },
+      "en": {
+        "normal": "Which animal would make the best teacher?",
+        "impostor": "Which animal would make the best boss?"
+      },
+      "notes": "Reworked from weird-001",
+      "warnings": []
+    },
+    {
+      "id": "au056",
+      "category": "weird",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk voorwerp in huis zou het grappigst zijn als het kon praten?",
+        "impostor": "Welk voorwerp in huis kent al je geheimen?"
+      },
+      "en": {
+        "normal": "Which object in your home would be funniest if it could talk?",
+        "impostor": "Which object in your home knows all your secrets?"
+      },
+      "notes": "Reworked from weird-002",
+      "warnings": []
+    },
+    {
+      "id": "au057",
+      "category": "weird",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Hoe zouden wolken smaken?",
+        "impostor": "Welke smaak moet een nieuw ijsje hebben?"
+      },
+      "en": {
+        "normal": "What would clouds taste like?",
+        "impostor": "Which flavour should a new ice cream be?"
+      },
+      "notes": "Reworked from weird-003",
+      "warnings": []
+    },
+    {
+      "id": "au058",
+      "category": "weird",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Hoe zou jij een nieuwe planeet noemen?",
+        "impostor": "Hoe zou jij een boot noemen?"
+      },
+      "en": {
+        "normal": "What would you name a new planet?",
+        "impostor": "What would you name a boat?"
+      },
+      "notes": "Reworked from weird-004",
+      "warnings": []
+    },
+    {
+      "id": "au059",
+      "category": "weird",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Waar zou de maan van gemaakt moeten zijn?",
+        "impostor": "Wat is de lekkerste taartvulling?"
+      },
+      "en": {
+        "normal": "What should the moon be made of?",
+        "impostor": "What's the tastiest cake filling?"
+      },
+      "notes": "Reworked from weird-007",
+      "warnings": []
+    },
+    {
+      "id": "au060",
+      "category": "weird",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Hoe zou de kleur paars ruiken?",
+        "impostor": "Naar wat zou een nieuw parfum moeten ruiken?"
+      },
+      "en": {
+        "normal": "What would the colour purple smell like?",
+        "impostor": "What should a new perfume smell like?"
+      },
+      "notes": "Reworked from weird-009",
+      "warnings": []
+    }
+  ]
+}

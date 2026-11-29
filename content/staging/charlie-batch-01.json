@@ -1,0 +1,198 @@
+{
+  "batch": "charlie-batch-01",
+  "source": "content/inbox/charlie-batch-01.tsv",
+  "questions": [
+    {
+      "id": "ch001",
+      "category": "daily_life",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Hoeveel uur slaap je gemiddeld per nacht?",
+        "impostor": "Hoeveel uur zou jouw ideale werkdag duren?"
+      },
+      "en": {
+        "normal": "How many hours do you sleep on an average night?",
+        "impostor": "How many hours would your ideal workday last?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch002",
+      "category": "tech",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "easy",
+      "nl": {
+        "normal": "Hoeveel apps staan er ongeveer op je telefoon?",
+        "impostor": "Hoeveel contacten staan er ongeveer in je telefoon?"
+      },
+      "en": {
+        "normal": "How many apps are on your phone, roughly?",
+        "impostor": "How many contacts are in your phone, roughly?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch003",
+      "category": "daily_life",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "easy",
+      "nl": {
+        "normal": "Hoeveel minuten sta je meestal onder de douche?",
+        "impostor": "Hoeveel minuten heb je 's ochtends nodig om klaar te zijn?"
+      },
+      "en": {
+        "normal": "How many minutes is your usual shower?",
+        "impostor": "How many minutes do you need to get ready in the morning?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch006",
+      "category": "tech",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Hoeveel ongelezen meldingen heb je nu?",
+        "impostor": "Hoeveel tabbladen heb je nu open op je telefoon?"
+      },
+      "en": {
+        "normal": "How many unread notifications do you have right now?",
+        "impostor": "How many tabs are open on your phone right now?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch008",
+      "category": "travel",
+      "type": "number",
+      "pack": "clean",
+      "difficulty": "easy",
+      "nl": {
+        "normal": "Hoeveel landen heb je bezocht?",
+        "impostor": "Hoeveel landen wil je in je leven nog bezoeken?"
+      },
+      "en": {
+        "normal": "How many countries have you visited?",
+        "impostor": "How many countries do you still want to visit in your life?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch014",
+      "category": "food",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welk eten neem je mee naar een onbewoond eiland?",
+        "impostor": "Wat eet je als je ziek op de bank ligt?"
+      },
+      "en": {
+        "normal": "What food would you take to a desert island?",
+        "impostor": "What do you eat when you're sick on the couch?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch017",
+      "category": "places",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een goede plek voor een eerste date?",
+        "impostor": "Waar ga je heen als je alleen wilt zijn?"
+      },
+      "en": {
+        "normal": "What's a good place for a first date?",
+        "impostor": "Where do you go when you want to be alone?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch018",
+      "category": "music",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "hard",
+      "nl": {
+        "normal": "Welk liedje kent iedereen hier uit z'n hoofd?",
+        "impostor": "Welk liedje draai je op je eigen feest?"
+      },
+      "en": {
+        "normal": "Which song does everyone here know by heart?",
+        "impostor": "Which song would you play at your own party?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch020",
+      "category": "daily_life",
+      "type": "word",
+      "pack": "clean",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Welke klus stel je altijd uit?",
+        "impostor": "Welk klusje vind je stiekem leuk?"
+      },
+      "en": {
+        "normal": "Which chore do you always put off?",
+        "impostor": "Which chore do you secretly enjoy?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch022",
+      "category": "dating",
+      "type": "number",
+      "pack": "spicy",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Na hoeveel dates stel je iemand voor aan je ouders?",
+        "impostor": "Na hoeveel dates noem je het officieel een relatie?"
+      },
+      "en": {
+        "normal": "After how many dates would you introduce someone to your parents?",
+        "impostor": "After how many dates do you call it an official relationship?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch024",
+      "category": "party",
+      "type": "number",
+      "pack": "spicy",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Hoeveel drankjes heb je nodig voordat je gaat dansen?",
+        "impostor": "Hoeveel drankjes voordat je je ex appt?"
+      },
+      "en": {
+        "normal": "How many drinks do you need before you start dancing?",
+        "impostor": "How many drinks before you text your ex?"
+      },
+      "warnings": []
+    },
+    {
+      "id": "ch025",
+      "category": "dating",
+      "type": "word",
+      "pack": "spicy",
+      "difficulty": "medium",
+      "nl": {
+        "normal": "Wat is een red flag op een eerste date?",
+        "impostor": "Waardoor ga je een vriend net iets minder leuk vinden?"
+      },
+      "en": {
+        "normal": "What's a red flag on a first date?",
+        "impostor": "What makes you like a friend a little less?"
+      },
+      "warnings": []
+    }
+  ]
+}

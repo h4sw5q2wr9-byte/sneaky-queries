@@ -126,17 +126,49 @@
     gap: 3px;
   }
   .setup-scroll {
-    gap: 12px;
+    gap: 10px;
     padding-bottom: 4px;
   }
   .setup-summary {
     margin-top: 6px;
   }
+  .segmented {
+    padding: 3px;
+  }
+  .segmented button {
+    min-height: 34px;
+  }
+  .topic-grid .category-chip {
+    min-height: 40px;
+    font-size: 12.5px;
+  }
+  .topic-grid .category-emoji {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+  .spicy-row {
+    padding: 6px 12px;
+  }
+  .spicy-row small {
+    display: none;
+  }
   .screen-setup .screen-body {
     gap: 8px;
   }
   .impostor-faces {
-    height: 26px;
+    height: 24px;
+  }
+  .impostor-picker button {
+    padding: 4px;
+  }
+  .impostor-picker .mini-mask {
+    width: 22px;
+    height: 22px;
+  }
+  .impostor-picker .mini-mask::after {
+    top: 7px;
+    height: 7px;
   }
   .category-grid {
     gap: 6px;

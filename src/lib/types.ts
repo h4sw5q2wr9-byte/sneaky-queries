@@ -89,3 +89,30 @@ export interface RoomState {
   discussion: Discussion | null;
   reveal: Reveal | null;
 }
+
+// ---- 3.0 question sets (Pass & Play from M1; online from M2) ----
+export type AnswerType = "word" | "number" | "player";
+export type Difficulty = "easy" | "medium" | "hard";
+export type DifficultySetting = "easy" | "mixed" | "hard";
+export type Pack = "clean" | "spicy";
+export interface QuestionText {
+  normal: string;
+  impostor: string;
+}
+export interface QuestionSet {
+  id: string;
+  category: string;
+  type: AnswerType;
+  pack: Pack;
+  difficulty: Difficulty;
+  nl: QuestionText;
+  en?: QuestionText;
+  batch?: string;
+}
+export interface TopicGroup {
+  id: string;
+  emoji: string;
+  nl: string;
+  en: string;
+  categories: string[];
+}

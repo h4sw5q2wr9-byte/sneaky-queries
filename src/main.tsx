@@ -9,6 +9,7 @@ import "./styles/components.css";
 import "./styles/home.css";
 import "./styles/setup.css";
 import "./styles/play.css";
+import "./styles/round.css";
 import "./styles/adaptive.css";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>

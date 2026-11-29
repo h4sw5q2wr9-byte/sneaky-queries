@@ -1,17 +1,11 @@
 import { useState } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, LoaderCircle, X } from "lucide-react";
-import { categories } from "../data/questions";
 import { maxImpostors } from "../lib/game";
 import { format, translate } from "../lib/i18n";
 import type { StringKey } from "../lib/i18n";
-import type { Locale, Settings } from "../lib/types";
-import {
-  CategoryGrid,
-  CountRail,
-  ImpostorPicker,
-  NameTag,
-  SetupSummary,
-} from "../components/game/SetupControls";
+import type { ImpostorSetting, Locale } from "../lib/types";
+import { CountRail, NameTag } from "../components/game/SetupControls";
 import { Button, IconButton } from "../components/ui/Button";
 import { Heading } from "../components/ui/Screen";
 
@@ -21,7 +15,11 @@ const NAMES_PER_PAGE = 4;
  * Party setup in a couple of focused steps.
  * online: host name + seats → rules. local: player names → rules. edit: rules.
  */
-export function SetupFlow({
+export interface BaseSetup {
+  capacity: number;
+  impostors: ImpostorSetting;
+}
+export function SetupFlow<S extends BaseSetup>({
   mode,
   settings,
   onChange,
@@ -36,10 +34,16 @@ export function SetupFlow({
   minPlayers = 3,
   onFresh,
   onCancel,
+  rules,
+  summary,
 }: {
   mode: "online" | "local" | "edit";
-  settings: Settings;
-  onChange: (settings: Settings) => void;
+  settings: S;
+  onChange: (settings: S) => void;
+  /** Content of the rules step (impostors, topics, …). */
+  rules: ReactNode;
+  /** Compact summary under the rules heading. */
+  summary: ReactNode;
   locale: Locale;
   nickname?: string;
   onNickname?: (name: string) => void;
@@ -88,7 +92,6 @@ export function SetupFlow({
     setStep(1);
   }
   const stepNumber = mode === "edit" ? 1 : step + 1;
-  const allOn = settings.categories.length === categories.length;
   return (
     <form
       className={`screen screen-setup setup-${mode}`}
@@ -134,7 +137,7 @@ export function SetupFlow({
                   : t(local ? "passPlay" : "onlineMode")
               }
               title={t("rulesTitle")}
-              sub={<SetupSummary settings={settings} locale={locale} />}
+              sub={summary}
             />
           )}
           <div className="setup-scroll scroll-region">
@@ -212,48 +215,7 @@ export function SetupFlow({
                 )}
               </div>
             )}
-            {step === 1 && (
-              <>
-                <div className="field-group">
-                  <div className="field-title">
-                    <span>{t("impostors")}</span>
-                    <small>{t("normalMajority")}</small>
-                  </div>
-                  <ImpostorPicker
-                    settings={settings}
-                    locale={locale}
-                    onChange={(impostors) =>
-                      onChange({ ...settings, impostors })
-                    }
-                  />
-                </div>
-                <div className="field-group">
-                  <div className="field-title">
-                    <span>{t("categories")}</span>
-                    <button
-                      type="button"
-                      className="link-btn small"
-                      disabled={allOn}
-                      onClick={() =>
-                        onChange({
-                          ...settings,
-                          categories: categories.map((c) => c.id),
-                        })
-                      }
-                    >
-                      {t("selectAll")}
-                    </button>
-                  </div>
-                  <CategoryGrid
-                    selected={settings.categories}
-                    locale={locale}
-                    onChange={(selected) =>
-                      onChange({ ...settings, categories: selected })
-                    }
-                  />
-                </div>
-              </>
-            )}
+            {step === 1 && rules}
           </div>
         </div>
       </div>

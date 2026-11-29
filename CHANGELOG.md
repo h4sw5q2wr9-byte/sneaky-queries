@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0 M1: new core loop in Pass & Play (in review)
+
+- Pass & Play plays the approved 3.0 question sets (`content/approved/questions.json`, 20 starter sets). Online rooms still use the 1.0 questions until M2.
+- All impostors share one impostor question.
+- Three answer types: short word (max 40 characters), number (numeric keypad), and player in the room (tap someone; only with 4+ players).
+- New round flow: answers flip in one by one, with a number line or a vote tally → "point on three!" countdown → tap who got the most fingers, or a tie → verdict. A tie shows "Too close to call!" and the impostors escape. The group wins only if the top-voted player is an impostor.
+- Setup: impostors, difficulty (easy / mixed / hard), six topic groups over the 17 categories, an optional Spicy (18+) pack, and the live question count.
+- Questions seen on this device are avoided in new parties (`sq-seen-v1` in localStorage).
+- Pass & Play saves moved to `sq-pass-play-v2`; 2.0 saves are discarded.
+
 ## 2.0.0 (in review) — 2026-11-04
 
 - Rebuilt the entire frontend from a new "playful premium" concept: original mascot and app icon, self-hosted Fredoka/Plus Jakarta Sans, plum/pink/violet tokens, seat-based critter avatars, jelly buttons and bottom sheets.

@@ -4,7 +4,9 @@ import { Eye, EyeOff, Lock, LoaderCircle } from "lucide-react";
 import { MAX_ANSWER } from "../../lib/game";
 import { format, translate } from "../../lib/i18n";
 import type { StringKey } from "../../lib/i18n";
-import type { Locale } from "../../lib/types";
+import type { AnswerType, Locale } from "../../lib/types";
+import { AnswerInput } from "./AnswerInput";
+import type { PickablePlayer } from "./AnswerInput";
 import { sound } from "../../lib/sound";
 import { Mascot } from "../brand/Mascot";
 import { Avatar } from "../ui/Avatar";
@@ -35,6 +37,9 @@ export function SecretCard({
   disabled = false,
   inputId,
   manage,
+  answerType = "word",
+  maxLength = MAX_ANSWER,
+  players,
 }: {
   locale: Locale;
   roundLabel: string;
@@ -54,10 +59,12 @@ export function SecretCard({
   disabled?: boolean;
   inputId: string;
   manage?: ReactNode;
+  answerType?: AnswerType;
+  maxLength?: number;
+  players?: PickablePlayer[];
 }) {
   const t = (k: StringKey) => translate(locale, k);
   const field = useRef<HTMLTextAreaElement>(null);
-  const left = MAX_ANSWER - draft.length;
   useEffect(() => {
     if (revealed) sound.reveal();
   }, [revealed]);
@@ -164,29 +171,16 @@ export function SecretCard({
           )}
           <span className="question-round">{roundLabel}</span>
         </div>
-        <div className="answer-note">
-          <div className="answer-note-head">
-            <label htmlFor={inputId}>{t("answerLabel")}</label>
-            <span
-              className={`char-count ${left < 20 ? "low" : ""}`}
-              aria-hidden="true"
-            >
-              {draft.length}/{MAX_ANSWER}
-            </span>
-          </div>
-          <textarea
-            ref={field}
-            id={inputId}
-            maxLength={MAX_ANSWER}
-            required
-            rows={2}
-            value={draft}
-            enterKeyHint="done"
-            placeholder={t("answerPlaceholder")}
-            onChange={(e) => onDraft(e.target.value)}
-          />
-          <p className="answer-hint">{t("answerHint")}</p>
-        </div>
+        <AnswerInput
+          type={answerType}
+          locale={locale}
+          inputId={inputId}
+          value={draft}
+          onChange={onDraft}
+          maxLength={maxLength}
+          players={players}
+          fieldRef={field}
+        />
         {manage}
       </form>
     </Screen>
