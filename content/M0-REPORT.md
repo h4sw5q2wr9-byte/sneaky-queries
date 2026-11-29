@@ -89,3 +89,25 @@ Note: with 3 players the player sets drop out of the pool (including ch021), whi
 - **ch005**: English changed to "How old were you when you stopped believing in Santa?". Dutch unchanged.
 - The **20-set starter pool** in section 3 was approved as listed and moved to `approved/questions.json`.
 - **au006** (pizza): the "secretly love" impostor question was too close to the normal one, so the impostor could never be caught. It is changed to "Which pizza topping would you never order?" / "Welke pizzatopping zou je nooit bestellen?" and is now `medium` (was `hard`). The pool table in section 1 still describes the original rework.
+- **au032** (film): replaced by the owner. Normal: "Welke film kun je eindeloos opnieuw kijken?" / "Which movie could you rewatch endlessly?". Impostor: "Welke film zou je iedereen aanraden?" / "Which movie would you recommend to everyone?". Word, medium, clean.
+- **ch019** (live): impostor question changed to "Welke snack bestel je als iemand anders betaalt?" / "Which snack do you order when someone else is paying?" (hard), so it no longer assumes everyone goes out.
+- **ch014** (staged): impostor question changed to "Wat is jouw ultieme troosteten?" / "What's your ultimate comfort food?" (medium).
+
+## 5. Charlie's batch 02 (staged, not approved)
+
+`charlie-batch-02`: **25 staged, 0 rejected**. The mix is 12 word, 7 number and 6 player sets; 21 clean and 4 spicy; all with English. The new categories `what_if` and `opinions` validate.
+
+### Issues to decide on before approving
+
+| Set | Issue | Suggestion |
+|---|---|---|
+| **ch028** | Its normal question is the same as **au053**, which is live ("Hoeveel dagen kun je zonder je telefoon?"). | Drop ch028, or swap it in for au053. |
+| **ch038** | Its impostor ("…superkracht… om stiekem mensen te pranken") is almost the same as staged **au039**'s impostor. | Approve only one of the two. |
+| **ch042** | Its normal question ("Zonder welke uitvinding kun je niet leven?") is word for word staged **au025**'s impostor. | Approve only one of the two. |
+| **ch037** | Its impostor ("Wat eet je het liefst om middernacht?") overlaps staged **au007** (midnight snack). | Minor. Fine if au007 stays unapproved. |
+| **ch036** | The Dutch grammar is off: "…dat **ze** ongelijk hebben" after "Wie…". | "Wie hier geeft nooit toe dat die ongelijk heeft?" |
+| **ch040** | Cutest animal vs. animal to cuddle: the answers are practically the same, so it may be impossible to deduce. | Keep `hard`, or make the impostor further away ("Welk dier zou je als huisdier willen?"). |
+
+The tool's other warnings are false alarms. ch029 vs ch004 only share "op een schaal van 1 tot 10". ch033 vs au055 only share "de beste leraar", and one is a player question while the other is about animals.
+
+New-rule check (everyone has an answer right away): no clear problems. ch027 (concert ticket for your favourite artist) is borderline but answerable.

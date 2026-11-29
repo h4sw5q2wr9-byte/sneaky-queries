@@ -53,20 +53,20 @@
       "category": "culture",
       "type": "word",
       "pack": "clean",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "nl": {
-        "normal": "Welke film kun je eindeloos kijken?",
-        "impostor": "Welke film zet je op als je ziek bent?"
+        "normal": "Welke film kun je eindeloos opnieuw kijken?",
+        "impostor": "Welke film zou je iedereen aanraden?"
       },
       "en": {
-        "normal": "Which movie could you watch over and over?",
-        "impostor": "Which movie do you put on when you're sick?"
+        "normal": "Which movie could you rewatch endlessly?",
+        "impostor": "Which movie would you recommend to everyone?"
       },
       "batch": "audit-existing"
     },
     {
       "id": "au047",
-      "category": "whatif",
+      "category": "what_if",
       "type": "number",
       "pack": "clean",
       "difficulty": "hard",
@@ -280,11 +280,11 @@
       "difficulty": "hard",
       "nl": {
         "normal": "Wat is de beste Nederlandse snack?",
-        "impostor": "Wat haal je bij de snackbar na het stappen?"
+        "impostor": "Welke snack bestel je als iemand anders betaalt?"
       },
       "en": {
         "normal": "What's the best Dutch snack?",
-        "impostor": "What do you get at the snack bar after a night out?"
+        "impostor": "Which snack do you order when someone else is paying?"
       },
       "batch": "charlie-batch-01"
     },

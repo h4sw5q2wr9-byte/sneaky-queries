@@ -90,11 +90,11 @@
       "difficulty": "medium",
       "nl": {
         "normal": "Welk eten neem je mee naar een onbewoond eiland?",
-        "impostor": "Wat eet je als je ziek op de bank ligt?"
+        "impostor": "Wat is jouw ultieme troosteten?"
       },
       "en": {
         "normal": "What food would you take to a desert island?",
-        "impostor": "What do you eat when you're sick on the couch?"
+        "impostor": "What's your ultimate comfort food?"
       },
       "warnings": []
     },

@@ -27,7 +27,7 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
     )
       backendRequests.push(new URL(request.url()).pathname);
   });
-  await page.goto("./");
+  await page.goto("./?lang=en");
   const launcher = await page.evaluate(async () => {
     const manifestUrl = document.querySelector<HTMLLinkElement>(
       'link[rel="manifest"]',
@@ -191,7 +191,7 @@ test("Pass & Play has one language choice, seven players, paged reveals and Dutc
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("./?mode=local");
+  await page.goto("./?mode=local&lang=en");
   await pickLanguage(page, "nl");
   const names = [
     "AlexandervanderBerg",
@@ -268,7 +268,7 @@ test("Pass & Play has one language choice, seven players, paged reveals and Dutc
 test("setup back goes one step back; leaving a game asks first and Home offers continue or new", async ({
   page,
 }) => {
-  await page.goto("./?mode=local");
+  await page.goto("./?mode=local&lang=en");
   await fillLocalNames(page, ["Ann", "Ben", "Cy"]);
   await localOptions(page);
   // The top-left button is a real back button during setup.
@@ -320,7 +320,7 @@ test("setup back goes one step back; leaving a game asks first and Home offers c
 test("choosing one phone from an invitation preserves the local route on refresh", async ({
   page,
 }) => {
-  await page.goto("./?room=ABC234");
+  await page.goto("./?room=ABC234&lang=en");
   await page.getByRole("button", { name: "Back home", exact: true }).click();
   await page.getByRole("button", { name: "Pass & Play", exact: true }).click();
   await expect(page).toHaveURL(/mode=local/);
@@ -342,7 +342,7 @@ for (const size of [
   }) => {
     await page.setViewportSize(size);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("./");
+    await page.goto("./?lang=en");
     if (size.lang === "nl") await pickLanguage(page, "nl");
     const t = (key: Parameters<typeof text>[1]) => text(size.lang, key);
     await expectScreenFit(page);

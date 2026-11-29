@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Eye,
   Hand,
+  Lock,
   RotateCcw,
   Settings2,
   Vote,
@@ -354,6 +355,7 @@ export function VerdictReveal({
   impostors,
   answers,
   accused,
+  votes,
   onReplay,
   onSetup,
 }: {
@@ -365,6 +367,8 @@ export function VerdictReveal({
   impostors: string[];
   answers: Record<string, string>;
   accused: string | "tie";
+  /** voter id → suspect id, shown as a tally when present. */
+  votes?: Record<string, string>;
   onReplay?: () => void;
   onSetup?: () => void;
 }) {
@@ -448,6 +452,7 @@ export function VerdictReveal({
         sub={sub}
       />
       <div className="impostor-stage scroll-region">
+        {votes && <VoteTally votes={votes} players={players} />}
         <article className="impostor-card">
           <span className="impostor-head-row">
             <span className="impostor-count">
@@ -495,6 +500,108 @@ export function VerdictReveal({
             <p className="revealed-question">{impostorQuestion}</p>
           </div>
         </article>
+      </div>
+    </Screen>
+  );
+}
+
+/** Who got how many votes, as avatar chips. */
+function VoteTally({
+  votes,
+  players,
+}: {
+  votes: Record<string, string>;
+  players: RoundPlayer[];
+}) {
+  const counts = new Map<string, number>();
+  for (const target of Object.values(votes))
+    counts.set(target, (counts.get(target) || 0) + 1);
+  return (
+    <div className="vote-tally">
+      {[...counts]
+        .sort((a, b) => b[1] - a[1])
+        .map(([id, n]) => (
+          <span key={id} className="vote-chip">
+            <Avatar slot={slotOf(players, id)} size={26} />
+            <b>{nameOf(players, id)}</b>
+            <em>×{n}</em>
+          </span>
+        ))}
+    </div>
+  );
+}
+
+/** Online-style secret vote: tap a suspect, lock it, then wait for the
+ * others. A locked vote cannot be changed. */
+export function SecretVote({
+  locale,
+  players,
+  me,
+  voted,
+  onVote,
+}: {
+  locale: Locale;
+  players: RoundPlayer[];
+  me: string;
+  /** Ids of players who have locked their vote. */
+  voted: string[];
+  onVote: (target: string) => void;
+}) {
+  const t = (k: StringKey) => translate(locale, k);
+  const [choice, setChoice] = useState<string | null>(null);
+  const locked = voted.includes(me);
+  return (
+    <Screen
+      name="vote"
+      dock={
+        locked ? undefined : (
+          <Button disabled={!choice} onClick={() => choice && onVote(choice)}>
+            <Lock size={18} />
+            {t("lockVote")}
+          </Button>
+        )
+      }
+    >
+      <Heading title={t("voteTitle")} />
+      <div
+        className="accuse-grid"
+        role="radiogroup"
+        aria-label={t("voteTitle")}
+        aria-disabled={locked}
+      >
+        {players
+          .filter((p) => p.id !== me)
+          .map((p, i) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={choice === p.id}
+              key={p.id}
+              disabled={locked}
+              className="accuse-card"
+              style={{
+                animationDelay: `${i * 30}ms`,
+                ["--tint" as string]: `var(--seat-${p.slot % 10})`,
+              }}
+              onClick={() => {
+                sound.tap();
+                setChoice(p.id);
+              }}
+            >
+              <Avatar slot={p.slot} size={46} />
+              <span>{p.name}</span>
+            </button>
+          ))}
+      </div>
+      <div className="pip-row vote-pips" aria-label={t("votes")}>
+        {players.map((p) => (
+          <span
+            key={p.id}
+            className={`pip ${voted.includes(p.id) ? "done" : ""}`}
+          >
+            <Avatar slot={p.slot} size={26} />
+          </span>
+        ))}
       </div>
     </Screen>
   );

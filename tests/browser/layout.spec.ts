@@ -10,7 +10,7 @@ test("phones in landscape get a rotate notice instead of a squashed game", async
     hasTouch: true,
   });
   const page = await context.newPage();
-  await page.goto("./");
+  await page.goto("./?lang=en");
   await expect(
     page.getByRole("heading", { name: "Turn your phone upright" }),
   ).toBeVisible();
@@ -38,7 +38,7 @@ for (const size of [
     });
     const page = await context.newPage();
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("./");
+    await page.goto("./?lang=en");
     const shell = await page.locator(".app-shell").boundingBox();
     expect(shell!.height).toBeLessThanOrEqual(size.height);
     expect(shell!.width).toBeGreaterThanOrEqual(355);

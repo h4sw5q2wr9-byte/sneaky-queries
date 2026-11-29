@@ -5,7 +5,7 @@ import local from "./playwright.config";
 export default defineConfig({
   ...local,
   webServer: undefined,
-  grep: /three independent phones|Pass & Play|choosing one phone|landscape|centred/,
+  grep: /three independent phones|Pass & Play|choosing one phone|landscape|centred|test mode|Dutch only/,
   timeout: 90000,
   expect: { timeout: 15000 },
   use: {

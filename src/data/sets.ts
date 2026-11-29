@@ -46,7 +46,7 @@ export const topicGroups: TopicGroup[] = [
     emoji: "🔮",
     nl: "Wat als… & rare vragen",
     en: "What if… & weird ones",
-    categories: ["whatif", "weird", "animals"],
+    categories: ["what_if", "weird", "animals"],
   },
 ];
 export const allGroupIds = topicGroups.map((g) => g.id);

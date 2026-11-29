@@ -118,10 +118,6 @@ export function Home({
             <OnlineArt />
             <span className="mode-text">
               <strong>{t("onlineMode")}</strong>
-              <small>{t("onlineSub")}</small>
-            </span>
-            <span className="mode-go">
-              <ArrowRight size={17} />
             </span>
           </button>
           <button
@@ -136,10 +132,6 @@ export function Home({
             <PassArt />
             <span className="mode-text">
               <strong>{t("passPlay")}</strong>
-              <small>{t("passPlaySub")}</small>
-            </span>
-            <span className="mode-go">
-              <ArrowRight size={17} />
             </span>
           </button>
         </div>

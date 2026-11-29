@@ -345,3 +345,76 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+/* ---------- Solo test mode ---------- */
+.test-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--sun);
+  color: var(--ink-text);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.test-mode {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.test-controls {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.test-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+}
+.test-row > :last-child {
+  flex: 1;
+}
+.test-rail {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.vote-pips {
+  flex: none;
+}
+.vote-tally {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vote-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 99px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13px;
+}
+.vote-chip b {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.vote-chip em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--pink-hi);
+}
+.accuse-card[aria-checked="true"] {
+  background: var(--pink);
+  box-shadow: 0 4px 0 var(--pink-edge);
+}
