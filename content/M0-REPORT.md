@@ -82,3 +82,9 @@ node scripts/approve-questions.mjs audit-existing au006 au016 au017 au032 au047 
 ```
 
 Note: with 3 players the player sets drop out of the pool (including ch021), which leaves 14 sets: 13 clean plus ch023 when Spicy is on.
+
+## 4. Owner decisions (approved)
+
+- **ch020**: impostor question changed to "Which chore do you secretly enjoy?" / "Welk klusje vind je stiekem leuk?" (still `medium`). Edited in `inbox/charlie-batch-01.tsv`.
+- **ch005**: English changed to "How old were you when you stopped believing in Santa?". Dutch unchanged.
+- The **20-set starter pool** in section 3 was approved as listed and moved to `approved/questions.json`.

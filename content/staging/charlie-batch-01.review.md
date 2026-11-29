@@ -17,8 +17,8 @@ Nothing here is in the game until it is approved.
   - NL: Hoeveel minuten sta je meestal onder de douche? → *Hoeveel minuten heb je 's ochtends nodig om klaar te zijn?*
   - EN: How many minutes is your usual shower? → *How many minutes do you need to get ready in the morning?*
 - **ch020** · word · medium · clean
-  - NL: Welke klus stel je altijd uit? → *Welk klusje in huis haat je het meest?*
-  - EN: Which chore do you always put off? → *Which household chore do you hate most?*
+  - NL: Welke klus stel je altijd uit? → *Welk klusje vind je stiekem leuk?*
+  - EN: Which chore do you always put off? → *Which chore do you secretly enjoy?*
 
 ### 📱 Telefoon & tech
 
@@ -42,7 +42,7 @@ Nothing here is in the game until it is approved.
 
 - **ch005** · number · medium · clean
   - NL: Hoe oud was je toen je stopte met geloven in Sinterklaas? → *Hoe oud was je toen je leerde fietsen?*
-  - EN: How old were you when you stopped believing in Sinterklaas? → *How old were you when you learned to ride a bike?*
+  - EN: How old were you when you stopped believing in Santa? → *How old were you when you learned to ride a bike?*
 
 ### 💸 Geld
 

@@ -88,23 +88,6 @@
       "warnings": []
     },
     {
-      "id": "au006",
-      "category": "food",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "hard",
-      "nl": {
-        "normal": "Wat is het beste beleg op een pizza?",
-        "impostor": "Welk pizzabeleg vind je stiekem heerlijk?"
-      },
-      "en": {
-        "normal": "What's the best pizza topping?",
-        "impostor": "Which pizza topping do you secretly love?"
-      },
-      "notes": "Reworked from food-001",
-      "warnings": []
-    },
-    {
       "id": "au007",
       "category": "food",
       "type": "word",
@@ -255,40 +238,6 @@
         "impostor": "What would you dress up as for carnival?"
       },
       "notes": "Reworked from party-002",
-      "warnings": []
-    },
-    {
-      "id": "au016",
-      "category": "music",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Van welk liedje gaat iedereen dansen?",
-        "impostor": "Welk liedje zing je het hardst mee?"
-      },
-      "en": {
-        "normal": "Which song gets everyone dancing?",
-        "impostor": "Which song do you sing along to the loudest?"
-      },
-      "notes": "Reworked from party-003",
-      "warnings": []
-    },
-    {
-      "id": "au017",
-      "category": "friends",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Wat is jouw standaard excuus om te laat te komen?",
-        "impostor": "Wat is jouw excuus om vroeg van een feestje weg te gaan?"
-      },
-      "en": {
-        "normal": "What's your usual excuse for being late?",
-        "impostor": "What's your excuse for leaving a party early?"
-      },
-      "notes": "Reworked from party-008",
       "warnings": []
     },
     {
@@ -527,23 +476,6 @@
         "impostor": "Which job would you never want to do?"
       },
       "notes": "Reworked from opinions-008",
-      "warnings": []
-    },
-    {
-      "id": "au032",
-      "category": "culture",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "hard",
-      "nl": {
-        "normal": "Welke film kun je eindeloos kijken?",
-        "impostor": "Welke film zet je op als je ziek bent?"
-      },
-      "en": {
-        "normal": "Which movie could you watch over and over?",
-        "impostor": "Which movie do you put on when you're sick?"
-      },
-      "notes": "Reworked from culture-001",
       "warnings": []
     },
     {
@@ -787,23 +719,6 @@
       "warnings": []
     },
     {
-      "id": "au047",
-      "category": "whatif",
-      "type": "number",
-      "pack": "clean",
-      "difficulty": "hard",
-      "nl": {
-        "normal": "Naar welk jaar reis je met een tijdmachine?",
-        "impostor": "In welk jaar had je geboren willen worden?"
-      },
-      "en": {
-        "normal": "Which year would you travel to with a time machine?",
-        "impostor": "In which year would you have liked to be born?"
-      },
-      "notes": "Reworked from whatif-005",
-      "warnings": []
-    },
-    {
       "id": "au048",
       "category": "whatif",
       "type": "word",
@@ -838,23 +753,6 @@
       "warnings": []
     },
     {
-      "id": "au050",
-      "category": "daily_life",
-      "type": "number",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Hoeveel wekkers zet je 's ochtends?",
-        "impostor": "Hoe vaak druk je op snooze?"
-      },
-      "en": {
-        "normal": "How many alarms do you set in the morning?",
-        "impostor": "How many times do you hit snooze?"
-      },
-      "notes": "Reworked from numbers-001",
-      "warnings": []
-    },
-    {
       "id": "au051",
       "category": "food",
       "type": "number",
@@ -886,23 +784,6 @@
         "impostor": "How many minutes do you spend choosing an outfit?"
       },
       "notes": "Reworked from numbers-003",
-      "warnings": []
-    },
-    {
-      "id": "au053",
-      "category": "tech",
-      "type": "number",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Hoeveel dagen kun je zonder je telefoon?",
-        "impostor": "Hoeveel dagen kun je zonder douchen?"
-      },
-      "en": {
-        "normal": "How many days could you go without your phone?",
-        "impostor": "How many days could you go without showering?"
-      },
-      "notes": "Reworked from numbers-005",
       "warnings": []
     },
     {
