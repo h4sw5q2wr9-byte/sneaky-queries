@@ -108,6 +108,13 @@ export function AnswerInput({
           maxLength > 60 ? "answerPlaceholder" : "wordPlaceholder",
         )}
         onChange={(e) => onChange(e.target.value.replace(/\n/g, " "))}
+        onKeyDown={(e) => {
+          // Return locks the answer, like a chat app: answers are one line.
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            e.currentTarget.form?.requestSubmit();
+          }
+        }}
       />
       <p className="answer-hint">{t("answerHint")}</p>
     </div>

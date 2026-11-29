@@ -84,16 +84,11 @@ function SeatGrid({
                     </span>
                   )}
                   {id === uid && <b className="you-tag">{t("you")}</b>}
+                  {done && online && <Check size={12} strokeWidth={3.5} />}
                   {!online
                     ? t("offline")
                     : t(done ? "ready" : lobby ? "notReady" : "waitingShort")}
                 </span>
-              </span>
-              <span
-                className={`seat-badge ${done ? "on" : ""}`}
-                aria-hidden="true"
-              >
-                {done ? <Check size={13} strokeWidth={3.5} /> : <i />}
               </span>
               {onRemove && id !== uid && (
                 <button
@@ -427,7 +422,6 @@ export function OnlineRound({
             style={{ ["--p" as string]: completed / Math.max(count, 1) }}
           >
             <Mascot size={92} className="waiting-mascot" />
-            <span className="stamp locked-stamp">{t("lockedStamp")}</span>
           </div>
           <p className="progress-big">
             {completed}

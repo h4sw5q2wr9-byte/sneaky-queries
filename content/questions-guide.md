@@ -10,7 +10,8 @@ A question set is **one normal question** (most players) and **one impostor ques
 4. **Short answers.** Ask for a thing, a place, a name, a number. Avoid questions that need a sentence ("How do you…?", "Why…?").
 5. **No yes/no questions.** "Do you…?" / "Ben je…?" gives everyone the same two answers.
 6. **Everyone can answer.** No questions only some people can answer (pets, siblings, a car), unless the answer can be "none / 0".
-7. **No questions that single someone out** in a hurtful way, especially player questions. Teasing, yes; humiliating, no.
+7. **Don't assume everyone does a certain activity.** Not everyone dances, sings along, drinks, drives, games or has a partner. "Van welk liedje ga je dansen?" leaves out people who don't dance, and their answer gives them away for the wrong reason. Ask about things everyone has an opinion on ("Welk liedje kent iedereen?"), or phrase it so not doing it is a normal answer.
+8. **No questions that single someone out** in a hurtful way, especially player questions. Teasing, yes; humiliating, no.
 
 ## Answer types
 

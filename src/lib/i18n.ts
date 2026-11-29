@@ -1,5 +1,7 @@
 import type { Locale } from "./types";
 const en = {
+  rotateTitle: "Turn your phone upright",
+  rotateSub: "Sneaky Queries is played in portrait.",
   difficulty: "Difficulty",
   diffEasy: "Easy",
   diffMixed: "Mixed",
@@ -330,6 +332,8 @@ const en = {
   error_joinFailed: "Couldn’t join. Please try again.",
 };
 const nl: typeof en = {
+  rotateTitle: "Draai je telefoon rechtop",
+  rotateSub: "Sneaky Queries speel je staand.",
   difficulty: "Moeilijkheid",
   diffEasy: "Makkelijk",
   diffMixed: "Gemengd",

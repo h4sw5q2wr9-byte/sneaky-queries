@@ -51,11 +51,6 @@ export function Home({
     <section className="screen screen-home" data-view="home">
       <div className="home-hero">
         <div className="hero-stage" aria-hidden="true">
-          <span className="hero-glow" />
-          <span className="float-q q1">?</span>
-          <span className="float-q q2">?</span>
-          <span className="float-spark s1">✦</span>
-          <span className="float-spark s2">✦</span>
           <Mascot size={150} className="hero-mascot" />
         </div>
         <h1 className="hero-title">
@@ -65,16 +60,6 @@ export function Home({
         <p className="hero-tagline">
           {t("hero1")} <em>{t("hero2")}</em>
         </p>
-        <ol className="hero-flow" aria-label={t("partyFlow")}>
-          {(["quickAnswer", "quickDiscuss", "quickReveal"] as const).map(
-            (key, i) => (
-              <li key={key}>
-                <b>{i + 1}</b>
-                {t(key)}
-              </li>
-            ),
-          )}
-        </ol>
       </div>
       <div className="mode-picker">
         <button

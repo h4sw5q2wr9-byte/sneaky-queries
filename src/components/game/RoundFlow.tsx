@@ -185,9 +185,6 @@ export function AnswerReveal({
           {t("round")} {round} · {t("original")}
         </span>
         <h2 className="question">{question}</h2>
-        <span className="banner-mascot" aria-hidden="true">
-          <Mascot size={56} />
-        </span>
       </div>
       <div
         className="answer-thread scroll-region"
@@ -391,7 +388,6 @@ export function VerdictReveal({
           onClick={() => setBeat(false)}
           aria-label={t("skip")}
         >
-          <span className="spotlight-sweep" aria-hidden="true" />
           <Mascot size={140} className="drumroll-mascot" />
           <span className="drumroll-text">{t("tooClose")}</span>
           <span className="drumroll-sub">{t("tooCloseSub")}</span>
@@ -445,7 +441,6 @@ export function VerdictReveal({
         ) : undefined
       }
     >
-      <div className="reveal-spotlight" aria-hidden="true" />
       {result.groupWins && <Burst />}
       <Heading
         kicker={`${t("round")} ${round} · ${t("revealLabel")}`}

@@ -66,9 +66,10 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
   ]);
   expect(launcher.touch).toBe(true);
 
+  // Calm home screen: no endless decorative animation.
   await expect(page.locator(".hero-mascot .mascot-pupils")).toHaveCSS(
     "animation-name",
-    "glance",
+    "none",
   );
   await page.getByRole("button", { name: "Pass & Play", exact: true }).click();
   await fillLocalNames(page, ["Alice", "Bob", "Cara"]);
@@ -344,22 +345,44 @@ for (const size of [
       path: `test-results/question-${size.width}.png`,
       animations: "disabled",
     });
-    // Simulate the visual viewport shrinking for an iPhone software keyboard.
-    await page.evaluate(() => {
+    // Simulate an iPhone software keyboard (keyboard + suggestion bar):
+    // ~260 px on 4.7" phones, ~380 px on 6.1" phones.
+    const lock = page.getByRole("button", {
+      name: t("lockAnswer"),
+      exact: true,
+    });
+    const field = page.getByRole("textbox", {
+      name: t("answerLabel"),
+      exact: true,
+    });
+    const before = await lock.boundingBox();
+    const visible = size.height - (size.height >= 800 ? 380 : 260);
+    await page.evaluate((h) => {
       Object.defineProperty(window.visualViewport!, "height", {
         configurable: true,
-        get: () => 340,
+        get: () => h,
       });
       window.visualViewport!.dispatchEvent(new Event("resize"));
-    });
+    }, visible);
     await expect(page.locator(".app-shell")).toHaveAttribute(
       "data-keyboard",
       "true",
     );
     await expectScreenFit(page, true);
-    await expect(
-      page.getByRole("button", { name: t("lockAnswer"), exact: true }),
-    ).toBeInViewport();
+    // On the smallest phones the answer area scrolls to the Lock button;
+    // Return on the keyboard also locks the answer.
+    if (size.height < 667) await lock.scrollIntoViewIfNeeded();
+    await expect(lock).toBeInViewport();
+    if (size.height >= 667) {
+      // The glitch fix: nothing moves when the keyboard opens, and the
+      // answer and Lock button are already above the keyboard, so iOS has
+      // no reason to pan the page.
+      const after = await lock.boundingBox();
+      expect(after!.y).toBe(before!.y);
+      expect(after!.y + after!.height).toBeLessThanOrEqual(visible);
+      const box = await field.boundingBox();
+      expect(box!.y + box!.height).toBeLessThanOrEqual(visible);
+    }
     // iOS pans the visual viewport as well as resizing it. The old height-only
     // mock missed the page lifting out of view when Safari focused the answer.
     for (const offset of [140, 42, 0]) {
@@ -378,11 +401,9 @@ for (const size of [
         )
         .toBe(offset);
       await expectScreenFit(page, true);
-      const field = await page
-        .getByRole("textbox", { name: t("answerLabel"), exact: true })
-        .boundingBox();
-      expect(field!.y).toBeGreaterThanOrEqual(offset);
-      expect(field!.y + field!.height).toBeLessThanOrEqual(offset + 340);
+      const box = await field.boundingBox();
+      expect(box!.y).toBeGreaterThanOrEqual(offset);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(offset + visible);
     }
     // Blurring a field happens before Safari finishes dismissing the keyboard.
     await page
@@ -409,10 +430,8 @@ for (const size of [
     await expect(
       page.getByRole("textbox", { name: t("answerLabel"), exact: true }),
     ).toHaveValue(LONG);
-    // Finish the round and check the shared reveal, vote and verdict screens.
-    await page
-      .getByRole("button", { name: t("lockAnswer"), exact: true })
-      .click();
+    // Return on the keyboard locks the answer.
+    await field.press("Enter");
     await page
       .getByRole("button", { name: t("localBackToCards"), exact: true })
       .click();

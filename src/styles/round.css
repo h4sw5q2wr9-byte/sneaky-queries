@@ -1,35 +1,5 @@
 /* ---------- 3.0 round flow: answer types, reveal, vote, verdict ---------- */
 
-/* Phase moods: the whole backdrop shifts colour with the stage of play. */
-.backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition:
-    opacity 0.6s ease,
-    background 0.6s ease;
-}
-.app-frame:has([data-stage="question"]) .backdrop::after,
-.app-frame:has([data-stage="cover"]) .backdrop::after {
-  opacity: 1;
-  background:
-    radial-gradient(70% 50% at 50% 35%, transparent, #07031099 70%), #0705127a;
-}
-.app-frame:has([data-stage="answers"]) .backdrop::after {
-  opacity: 1;
-  background: radial-gradient(90% 60% at 50% 0%, #ff4fa340, transparent 70%);
-}
-.app-frame:has([data-stage="vote"]) .backdrop::after {
-  opacity: 1;
-  background:
-    radial-gradient(100% 70% at 50% 100%, #b0174f66, transparent 70%), #1a061566;
-}
-.app-frame:has([data-stage="verdict"]) .backdrop::after {
-  opacity: 1;
-  background: radial-gradient(80% 60% at 50% 20%, #8657f455, transparent 70%);
-}
-
 /* Number answers */
 .answer-number input {
   display: block;
@@ -104,12 +74,12 @@
   font-size: 13px;
 }
 .answer-card.flip {
-  animation: answerFlip 0.5s var(--ease-pop) both;
+  animation: answerFlip 240ms var(--ease-out) both;
 }
 @keyframes answerFlip {
   from {
     opacity: 0;
-    transform: perspective(600px) rotateX(-80deg) translateY(-10px);
+    transform: translateY(8px);
   }
 }
 .answer-target {
@@ -147,7 +117,7 @@
   font-size: 17px;
   font-weight: 600;
   color: var(--pink-hi);
-  animation: viewIn 0.4s 0.3s var(--ease-out) both;
+  animation: viewIn 240ms 120ms var(--ease-out) both;
 }
 .number-line {
   position: relative;
@@ -173,7 +143,7 @@
   position: absolute;
   bottom: calc(34px + var(--lift));
   translate: -50% 0;
-  animation: popIn 0.45s var(--ease-pop) both;
+  animation: popIn 240ms var(--ease-out) both;
 }
 .number-pin::after {
   content: "";
@@ -213,7 +183,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: var(--glass);
-  animation: viewIn 0.4s var(--ease-out) both;
+  animation: viewIn 240ms var(--ease-out) both;
 }
 .tally-row i {
   position: absolute;
@@ -253,9 +223,6 @@
   color: var(--text-2);
   font-size: 16px;
 }
-.point-mascot {
-  animation: shiver 0.3s linear infinite;
-}
 .countdown {
   font-family: var(--font-display);
   font-weight: 700;
@@ -265,7 +232,7 @@
   text-shadow:
     0 8px 0 var(--pink-deep),
     0 20px 60px #ff4fa388;
-  animation: countPop 0.8s var(--ease-out) both;
+  animation: countPop 240ms var(--ease-out) both;
 }
 .countdown.go {
   font-size: 96px;
@@ -273,16 +240,12 @@
   text-shadow:
     0 6px 0 #4a1f8f,
     0 20px 60px #ff4fa3;
-  animation: slam 0.45s var(--ease-pop) both;
+  animation: slam 240ms var(--ease-out) both;
 }
 @keyframes countPop {
   from {
     opacity: 0;
-    transform: scale(2.2);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1);
+    transform: scale(1.25);
   }
 }
 .accuse-grid {
@@ -314,7 +277,7 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 16px;
-  animation: seatIn 0.45s var(--ease-pop) both;
+  animation: seatIn 240ms var(--ease-out) both;
   transition: transform 0.2s var(--ease-pop);
 }
 .accuse-card span {
@@ -359,7 +322,9 @@
   overflow-wrap: anywhere;
 }
 .impostor-person.caught .impostor-avatar {
-  filter: drop-shadow(0 0 12px #54e3ce);
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 50%;
 }
 .impostor-person.escaped::after {
   content: "🏃";

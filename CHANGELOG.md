@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.0 M1.5: calmer UI (in review)
+
+- **Calmer:** decorative loops are gone (drifting orbs, bobbing mascot, floating question marks, card wobble, spinning signals). Every entrance is a short fade-up (≤240 ms) with no bounce. Tilts, glows, lined paper, the sealed-card flap and pattern, and the mascot over the original question are removed.
+- **Smoother:** no animated blur, backdrop blur or SVG drop-shadow filters, which were the heaviest effects on iPhone. No `:has()` phase moods. Easing has no overshoot.
+- **No overlaps:** avatar initial badges and the overlapping lobby badges and crowns are gone. Toasts push the screen down instead of covering it. The browser tests now fail on any overlapping text or controls.
+- **Keyboard fix:** the answer field and Lock button sit right under the question, and the question card's height doesn't depend on the keyboard. Nothing moves when the keyboard opens, so iOS doesn't pan the page. Return also locks the answer.
+- **Landscape:** phones show a "Turn your phone upright" screen. Tablets and desktop show the game centred at a 9:19.5 phone-like ratio, with no side panel.
+- **Questions guide:** new rule not to assume everyone does an activity (dancing, singing along, drinking…).
+
 ## 3.0 M1: new core loop in Pass & Play (in review)
 
 - Pass & Play plays the approved 3.0 question sets (`content/approved/questions.json`, 20 starter sets). Online rooms still use the 1.0 questions until M2.
