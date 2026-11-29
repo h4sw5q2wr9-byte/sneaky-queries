@@ -244,7 +244,7 @@ test("Pass & Play has one language choice, seven players, paged reveals and Dutc
     .click({ timeout: 8000 });
   await expect(page.getByText("Te close om te beslissen!")).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Ze zijn ontsnapt!" }),
+    page.getByRole("heading", { name: "De impostors zijn ontsnapt!" }),
   ).toBeVisible({ timeout: 4000 });
   await expect(page.locator(".impostor-person")).toHaveCount(3);
   await expect(page.locator(".revealed-question")).toHaveText(others[0]);

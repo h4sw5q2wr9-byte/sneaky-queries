@@ -401,20 +401,25 @@ export function VerdictReveal({
     );
   const name = (id: string) => nameOf(players, id);
   const list = (ids: string[]) => ids.map(name).join(", ");
+  const many = impostors.length > 1;
   const title = result.groupWins
     ? t("caughtTitle")
     : result.tie
-      ? t("escapedTitle")
+      ? t(many ? "escapedTitleMany" : "escapedTitle")
       : t("fooledTitle");
   const sub = result.caught
     ? result.escaped.length
-      ? format(locale, "caughtSomeSub", {
-          name: name(result.caught),
-          others: list(result.escaped),
-        })
+      ? format(
+          locale,
+          result.escaped.length > 1 ? "caughtSomeSubMany" : "caughtSomeSub",
+          {
+            name: name(result.caught),
+            others: list(result.escaped),
+          },
+        )
       : format(locale, "caughtSub", { name: name(result.caught) })
     : result.tie
-      ? t("tieSub")
+      ? t(many ? "tieSubMany" : "tieSub")
       : format(locale, "innocentSub", { name: name(result.innocentAccused!) });
   return (
     <Screen

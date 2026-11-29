@@ -4,7 +4,7 @@ au002	friends	word	What makes someone a great roommate?	What makes someone a gre
 au003	friends	word	What do you bring when you visit a friend?	What do you bring to a birthday party?	Wat neem je mee als je bij een vriend op bezoek gaat?	Wat neem je mee naar een verjaardag?	medium	clean	Reworked from social-004
 au004	daily_life	word	What's a fun thing to do without spending money?	What do you do on a rainy day off?	Wat is leuk om te doen zonder geld uit te geven?	Wat doe je op een regenachtige vrije dag?	medium	clean	Reworked from social-007
 au005	daily_life	word	What would you borrow from your neighbours?	What do you always forget to buy?	Wat zou je bij de buren lenen?	Wat vergeet je altijd te kopen?	medium	clean	Reworked from social-009
-au006	food	word	What's the best pizza topping?	Which pizza topping do you secretly love?	Wat is het beste beleg op een pizza?	Welk pizzabeleg vind je stiekem heerlijk?	hard	clean	Reworked from food-001
+au006	food	word	What's the best pizza topping?	Which pizza topping would you never order?	Wat is het beste beleg op een pizza?	Welke pizzatopping zou je nooit bestellen?	medium	clean	Reworked from food-001
 au007	food	word	What's the perfect midnight snack?	Which snack do you always have at home?	Wat is de perfecte middernachtsnack?	Welke snack heb je altijd in huis?	medium	clean	Reworked from food-002
 au008	food	word	Which drink belongs at a celebration?	What do you drink on a sunny terrace?	Welk drankje hoort bij een feestje?	Wat drink je op een zonnig terras?	medium	clean	Reworked from food-003
 au009	food	word	Which food tastes better cold?	Which leftovers do you eat straight from the fridge?	Welk eten is koud lekkerder?	Welke restjes eet je zo uit de koelkast?	hard	clean	Reworked from food-004

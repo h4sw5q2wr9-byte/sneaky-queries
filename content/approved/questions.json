@@ -5,14 +5,14 @@
       "category": "food",
       "type": "word",
       "pack": "clean",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "nl": {
         "normal": "Wat is het beste beleg op een pizza?",
-        "impostor": "Welk pizzabeleg vind je stiekem heerlijk?"
+        "impostor": "Welke pizzatopping zou je nooit bestellen?"
       },
       "en": {
         "normal": "What's the best pizza topping?",
-        "impostor": "Which pizza topping do you secretly love?"
+        "impostor": "Which pizza topping would you never order?"
       },
       "batch": "audit-existing"
     },
