@@ -126,6 +126,8 @@ tests/                         Game, rules and independent-browser tests
 
 ## Adding content and languages
 
+**3.0 question pipeline (in progress):** new question sets are delivered as CSV/TSV, validated by `scripts/import-questions.mjs` into `content/staging/`, and only reach `content/approved/` after the owner approves them. See [content/README.md](content/README.md) and the writing guide [content/questions-guide.md](content/questions-guide.md). The live 1.0 rules below still apply until M1 switches the game to approved content.
+
 Add a four-part row (`original~I1~I2~I3`) to the appropriate category in **both** locale collections in `src/data/questions.ts`. IDs derive from category and row position, so append rows rather than reordering existing ones. The exported objects follow `{id, category, original, I1, I2, I3}`. I1 is opposite, I2 is shifted/balanced, I3 is different; aim for answers that remain plausibly suspicious. No gameplay changes are needed when adding hundreds of rows. Update the content-count tests when expanding the catalogue.
 
 For a new language, extend `Locale`, add a complete typed UI dictionary and a matching full question catalogue, update the database locale validator and the single header language selector, and add content tests before offering it. `localeDirection()` already returns `rtl` for Arabic; enable it only when Arabic content is complete and test RTL spacing/layout. Currently **only English and Dutch are selectable**.

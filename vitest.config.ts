@@ -6,6 +6,7 @@ export default defineConfig({
       "tests/config.test.ts",
       "tests/local.test.ts",
       "tests/firebase-lazy.test.ts",
+      "tests/content-import.test.ts",
     ],
   },
 });

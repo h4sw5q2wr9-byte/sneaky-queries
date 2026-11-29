@@ -1,0 +1,44 @@
+[
+  {
+    "id": "daily_life",
+    "emoji": "☕",
+    "nl": "Dagelijks leven",
+    "en": "Daily life"
+  },
+  { "id": "friends", "emoji": "👯", "nl": "Vrienden", "en": "Friends" },
+  {
+    "id": "food",
+    "emoji": "🍟",
+    "nl": "Eten & drinken",
+    "en": "Food & drinks"
+  },
+  { "id": "party", "emoji": "🎉", "nl": "Feest", "en": "Party" },
+  {
+    "id": "dating",
+    "emoji": "💘",
+    "nl": "Daten & liefde",
+    "en": "Dating & love"
+  },
+  {
+    "id": "tech",
+    "emoji": "📱",
+    "nl": "Telefoon & tech",
+    "en": "Phones & tech"
+  },
+  { "id": "money", "emoji": "💸", "nl": "Geld", "en": "Money" },
+  { "id": "travel", "emoji": "✈️", "nl": "Reizen", "en": "Travel" },
+  { "id": "places", "emoji": "📍", "nl": "Plekken", "en": "Places" },
+  { "id": "childhood", "emoji": "🧸", "nl": "Vroeger", "en": "Childhood" },
+  { "id": "skills", "emoji": "🛠️", "nl": "Talenten", "en": "Skills" },
+  { "id": "music", "emoji": "🎵", "nl": "Muziek", "en": "Music" },
+  {
+    "id": "culture",
+    "emoji": "🎬",
+    "nl": "Films, series & games",
+    "en": "Film, TV & games"
+  },
+  { "id": "animals", "emoji": "🦊", "nl": "Dieren", "en": "Animals" },
+  { "id": "opinions", "emoji": "🔥", "nl": "Meningen", "en": "Opinions" },
+  { "id": "whatif", "emoji": "🔮", "nl": "Wat als…", "en": "What if…" },
+  { "id": "weird", "emoji": "🧩", "nl": "Rare vragen", "en": "Weird ones" }
+]
