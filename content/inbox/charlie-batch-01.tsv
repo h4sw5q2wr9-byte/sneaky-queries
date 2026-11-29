@@ -12,12 +12,12 @@ ch010	friends	player	Who here is late most often?	Who here would fall asleep fir
 ch011	friends	player	Who here would get famous the fastest?	Who here would be the best reality TV star?	Wie hier wordt het snelst beroemd?	Wie hier zou de beste realityster zijn?	hard	clean
 ch012	friends	player	Who here has the most screen time?	Who here sends the longest messages?	Wie hier heeft de meeste schermtijd?	Wie hier stuurt de langste berichten?	medium	clean
 ch013	friends	player	Who here would you give your unlocked phone to for an hour?	Who here would you call if you were stranded at 3 AM?	Aan wie hier zou je een uur lang je ontgrendelde telefoon geven?	Wie hier bel je als je om 3 uur 's nachts gestrand bent?	hard	clean
-ch014	food	word	What food would you take to a desert island?	What do you eat when you're sick on the couch?	Welk eten neem je mee naar een onbewoond eiland?	Wat eet je als je ziek op de bank ligt?	medium	clean
+ch014	food	word	What food would you take to a desert island?	What's your ultimate comfort food?	Welk eten neem je mee naar een onbewoond eiland?	Wat is jouw ultieme troosteten?	medium	clean
 ch015	animals	word	Which animal is most like you?	Which animal would you want as a pet?	Welk dier lijkt het meest op jou?	Welk dier zou je als huisdier willen?	medium	clean
 ch016	tech	word	Which app do you open first in the morning?	Which app would you delete last?	Welke app open je 's ochtends als eerste?	Welke app zou je als allerlaatste verwijderen?	hard	clean
 ch017	places	word	What's a good place for a first date?	Where do you go when you want to be alone?	Wat is een goede plek voor een eerste date?	Waar ga je heen als je alleen wilt zijn?	medium	clean
 ch018	music	word	Which song does everyone here know by heart?	Which song would you play at your own party?	Welk liedje kent iedereen hier uit z'n hoofd?	Welk liedje draai je op je eigen feest?	hard	clean
-ch019	food	word	What's the best Dutch snack?	What do you get at the snack bar after a night out?	Wat is de beste Nederlandse snack?	Wat haal je bij de snackbar na het stappen?	hard	clean
+ch019	food	word	What's the best Dutch snack?	Which snack do you order when someone else is paying?	Wat is de beste Nederlandse snack?	Welke snack bestel je als iemand anders betaalt?	hard	clean
 ch020	daily_life	word	Which chore do you always put off?	Which chore do you secretly enjoy?	Welke klus stel je altijd uit?	Welk klusje vind je stiekem leuk?	medium	clean
 ch021	dating	player	Who in this group has the most exes?	Who in this group flirts the most?	Wie in deze groep heeft de meeste exen?	Wie in deze groep flirt het meest?	medium	spicy
 ch022	dating	number	After how many dates would you introduce someone to your parents?	After how many dates do you call it an official relationship?	Na hoeveel dates stel je iemand voor aan je ouders?	Na hoeveel dates noem je het officieel een relatie?	medium	spicy

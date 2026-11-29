@@ -280,11 +280,11 @@
       "difficulty": "hard",
       "nl": {
         "normal": "Wat is de beste Nederlandse snack?",
-        "impostor": "Wat haal je bij de snackbar na het stappen?"
+        "impostor": "Welke snack bestel je als iemand anders betaalt?"
       },
       "en": {
         "normal": "What's the best Dutch snack?",
-        "impostor": "What do you get at the snack bar after a night out?"
+        "impostor": "Which snack do you order when someone else is paying?"
       },
       "batch": "charlie-batch-01"
     },
