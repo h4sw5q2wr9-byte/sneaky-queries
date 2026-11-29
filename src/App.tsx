@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, LogOut, Settings, WifiOff, X } from "lucide-react";
-import { Mascot, Wordmark } from "./components/brand/Mascot";
+import {
+  ArrowLeft,
+  LogOut,
+  RotateCcw,
+  Settings,
+  WifiOff,
+  X,
+} from "lucide-react";
+import { Mascot } from "./components/brand/Mascot";
 import { HowToPlay } from "./components/game/HowToPlay";
 import { OnlineRules } from "./components/game/Rules";
 import { SetupSummary } from "./components/game/SetupControls";
@@ -311,13 +318,12 @@ export default function App() {
   const home = !roomCode && screen === "home";
   return (
     <div className="app-frame">
-      <div className="backdrop" aria-hidden="true">
-        <span className="orb orb-a" />
-        <span className="orb orb-b" />
-        <span className="orb orb-c" />
-        <span className="grain" />
+      <div className="backdrop" aria-hidden="true" />
+      <div className="rotate-notice" role="status">
+        <RotateCcw size={40} aria-hidden="true" />
+        <h1>{t("rotateTitle")}</h1>
+        <p>{t("rotateSub")}</p>
       </div>
-      <DesktopAside locale={locale} />
       <div
         className="app-shell"
         data-keyboard={keyboardVisible}
@@ -505,29 +511,5 @@ export default function App() {
         )}
       </div>
     </div>
-  );
-}
-
-/** Wide screens get a brand panel beside the phone-sized game. */
-function DesktopAside({ locale }: { locale: Locale }) {
-  const t = (key: StringKey) => translate(locale, key);
-  return (
-    <aside className="desktop-aside" aria-hidden="true">
-      <Mascot size={180} />
-      <Wordmark />
-      <p className="aside-tag">
-        {t("hero1")} <em>{t("hero2")}</em>
-      </p>
-      <ol className="aside-steps">
-        {(["step2", "step3", "step4"] as const).map((key, i) => (
-          <li key={key}>
-            <b>{i + 1}</b>
-            <span>
-              <strong>{t(key)}</strong>
-            </span>
-          </li>
-        ))}
-      </ol>
-    </aside>
   );
 }

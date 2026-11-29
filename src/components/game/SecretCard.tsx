@@ -8,7 +8,6 @@ import type { AnswerType, Locale } from "../../lib/types";
 import { AnswerInput } from "./AnswerInput";
 import type { PickablePlayer } from "./AnswerInput";
 import { sound } from "../../lib/sound";
-import { Mascot } from "../brand/Mascot";
 import { Avatar } from "../ui/Avatar";
 import { Button, IconButton } from "../ui/Button";
 import { Screen } from "../ui/Screen";
@@ -88,7 +87,7 @@ export function SecretCard({
         }
       >
         <div className="cover-head">
-          <Avatar slot={slot} name={name} size={52} className="pop-in" />
+          <Avatar slot={slot} size={52} className="pop-in" />
           <div>
             <div className="kicker">{roundLabel}</div>
             <h1>{coverTitle}</h1>
@@ -102,11 +101,6 @@ export function SecretCard({
           tabIndex={-1}
           onClick={onReveal}
         >
-          <span className="sealed-pattern" aria-hidden="true" />
-          <span className="sealed-flap" aria-hidden="true" />
-          <span className="sealed-mascot" aria-hidden="true">
-            <Mascot size={118} />
-          </span>
           <span className="seal" aria-hidden="true">
             <span>SQ</span>
           </span>
@@ -118,37 +112,10 @@ export function SecretCard({
     );
 
   return (
-    <Screen
-      name="answer"
-      dock={
-        <>
-          {onHide && (
-            <IconButton
-              label={t("localHideQuestion")}
-              className="hide-btn"
-              onClick={onHide}
-            >
-              <EyeOff size={20} />
-            </IconButton>
-          )}
-          <Button
-            type="submit"
-            form="answer-form"
-            disabled={pending || disabled || !draft.trim() || !question}
-          >
-            {pending ? (
-              <LoaderCircle className="spin" size={19} />
-            ) : (
-              <Lock size={18} />
-            )}
-            {t("lockAnswer")}
-          </Button>
-        </>
-      }
-    >
+    <Screen name="answer">
       <form
         id="answer-form"
-        className="answer-layout"
+        className="answer-layout scroll-region"
         onSubmit={(e) => {
           e.preventDefault();
           if (!draft.trim() || pending || disabled) return;
@@ -169,7 +136,6 @@ export function SecretCard({
           ) : (
             <LoaderCircle className="spin" size={28} />
           )}
-          <span className="question-round">{roundLabel}</span>
         </div>
         <AnswerInput
           type={answerType}
@@ -181,6 +147,28 @@ export function SecretCard({
           players={players}
           fieldRef={field}
         />
+        <div className="answer-actions">
+          {onHide && (
+            <IconButton
+              label={t("localHideQuestion")}
+              className="hide-btn"
+              onClick={onHide}
+            >
+              <EyeOff size={20} />
+            </IconButton>
+          )}
+          <Button
+            type="submit"
+            disabled={pending || disabled || !draft.trim() || !question}
+          >
+            {pending ? (
+              <LoaderCircle className="spin" size={19} />
+            ) : (
+              <Lock size={18} />
+            )}
+            {t("lockAnswer")}
+          </Button>
+        </div>
         {manage}
       </form>
     </Screen>

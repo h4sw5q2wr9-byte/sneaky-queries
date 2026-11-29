@@ -10,7 +10,7 @@
   box-shadow:
     0 16px 34px -16px #ff4fa3,
     inset 0 1.5px 0 #ffffff55;
-  animation: cardDeal 0.55s var(--ease-pop) both;
+  animation: cardDeal 240ms var(--ease-out) both;
 }
 .ticket-main {
   flex: 1;
@@ -41,7 +41,7 @@
   font-weight: 650;
   font-size: 26px;
   box-shadow: 0 3px 0 #0003;
-  animation: popIn 0.45s var(--ease-pop) both;
+  animation: popIn 240ms var(--ease-out) both;
 }
 .ticket-hint {
   font-size: 12px;
@@ -87,7 +87,7 @@
   color: var(--ink-text);
   font-size: 12px;
   font-weight: 800;
-  animation: popIn 0.3s var(--ease-pop) both;
+  animation: popIn 240ms var(--ease-out) both;
 }
 .link-fallback {
   width: 100%;
@@ -168,7 +168,7 @@
     ),
     var(--glass);
   box-shadow: inset 0 0 0 1px var(--line);
-  animation: seatIn 0.5s var(--ease-pop) both;
+  animation: seatIn 240ms var(--ease-out) both;
   transition:
     background 0.3s,
     box-shadow 0.3s;
@@ -176,7 +176,7 @@
 @keyframes seatIn {
   from {
     opacity: 0;
-    transform: scale(0.6) translateY(16px) rotate(-4deg);
+    transform: translateY(6px);
   }
 }
 .seat.is-ready {
@@ -226,51 +226,22 @@
   color: var(--mint);
 }
 .host-tag {
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--sun);
   color: var(--ink-text);
 }
-.seat-badge {
-  position: absolute;
-  top: 48px;
-  left: 50%;
-  margin-left: 12px;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--plum-700);
-  box-shadow: 0 0 0 2.5px var(--plum-900);
-  transition: background 0.3s;
-}
-.seat-badge i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-3);
-  animation: dots 1.4s ease-in-out infinite;
-}
-.seat-badge.on {
-  background: var(--mint);
-  color: var(--ink-text);
-  animation: popIn 0.4s var(--ease-pop);
-}
 .seat-remove {
   position: absolute;
-  top: 4px;
-  right: 4px;
+  top: 3px;
+  right: 3px;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #ffffff14;
   color: var(--text-2);
@@ -281,9 +252,7 @@
   outline: 2px dashed #c6acff40;
   outline-offset: -2px;
   color: var(--text-3);
-  animation:
-    seatIn 0.5s var(--ease-pop) both,
-    breathe 2.4s ease-in-out 0.5s infinite;
+  animation: seatIn 240ms var(--ease-out) both;
 }
 .seat.open .seat-name {
   font-size: 13px;
@@ -298,11 +267,7 @@
   border-radius: 50%;
   background: #c6acff1a;
 }
-@keyframes breathe {
-  50% {
-    opacity: 0.55;
-  }
-}
+
 .manage-link {
   align-self: center;
   display: inline-flex;
@@ -342,78 +307,33 @@
   position: relative;
   flex: 1;
   min-height: 200px;
-  max-height: 440px;
+  max-height: 420px;
   width: 100%;
   max-width: 360px;
   align-self: center;
-  border-radius: 30px;
+  border-radius: 28px;
   overflow: hidden;
-  isolation: isolate;
-  background: linear-gradient(170deg, #7d4cf0 0%, #4f23b4 70%, #3a178c 100%);
-  box-shadow:
-    0 24px 50px -20px #8657f4,
-    inset 0 2px 0 #ffffff40,
-    inset 0 0 0 2px #ffffff1a;
-  animation:
-    cardDeal 0.55s var(--ease-pop) both,
-    idle 3.6s 0.6s ease-in-out infinite;
-  transition: transform 0.2s var(--ease-pop);
+  background: linear-gradient(170deg, #7346ea 0%, #4f23b4 100%);
+  box-shadow: inset 0 1.5px 0 #ffffff33;
+  animation: cardDeal 240ms var(--ease-out) both;
+  transition: transform 0.15s var(--ease-out);
 }
 .sealed-card:active {
   transform: scale(0.97);
 }
-@keyframes idle {
-  50% {
-    transform: translateY(-4px) rotate(-0.8deg);
-  }
-}
-.sealed-pattern {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.2;
-  background-image:
-    radial-gradient(circle at 25% 25%, #fff 1.5px, transparent 2px),
-    radial-gradient(circle at 75% 75%, #ffc94d 1.5px, transparent 2px);
-  background-size: 26px 26px;
-}
-.sealed-flap {
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 0;
-  height: 54%;
-  z-index: -1;
-  background: linear-gradient(180deg, #9a72ff, #6b3ae6);
-  clip-path: polygon(0 0, 100% 0, 100% 18%, 50% 100%, 0 18%);
-  filter: drop-shadow(0 6px 10px #0004);
-}
-.sealed-mascot {
-  position: absolute;
-  left: 50%;
-  top: 14%;
-  translate: -50% 0;
-}
+
 .seal {
   position: absolute;
   left: 50%;
-  top: 54%;
+  top: 42%;
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    #ff8cc8,
-    var(--pink) 50%,
-    var(--pink-deep)
-  );
-  box-shadow:
-    0 6px 0 var(--pink-edge),
-    0 10px 24px #0007,
-    inset 0 0 0 5px #ffffff26;
+  background: var(--pink);
+  box-shadow: 0 5px 0 var(--pink-edge);
 }
 .seal span {
   font-family: var(--font-display);
@@ -443,54 +363,57 @@
   font-size: 13px;
   font-weight: 700;
   color: #ffffffbb;
-  animation: breathe 2s ease-in-out infinite;
 }
 
 /* ---------- Answer ---------- */
+/* The answer field and its Lock button sit directly under the question,
+   in the top part of the screen. Their position never depends on the
+   keyboard (svh is fixed), so iOS has no reason to pan the page. */
 .answer-layout {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+}
+.answer-actions {
+  flex: none;
+  display: flex;
+  gap: 10px;
+}
+.answer-actions .btn {
+  flex: 1;
+}
+.answer-actions .hide-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
 }
 .question-card {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  max-height: min(32svh, 280px);
   padding: 16px 18px 18px;
-  border-radius: 28px;
-  background:
-    radial-gradient(90% 70% at 100% 0%, #ff4fa355, transparent 60%),
-    linear-gradient(165deg, #6c3be6 0%, #47209f 60%, #34175f 100%);
-  box-shadow:
-    0 20px 40px -20px #8657f4,
-    inset 0 2px 0 #ffffff33;
+  border-radius: 24px;
+  background: linear-gradient(165deg, #6236e0 0%, #43209a 100%);
+  box-shadow: inset 0 1.5px 0 #ffffff2e;
   overflow: hidden;
-}
-.question-card::after {
-  content: "?";
-  position: absolute;
-  right: -10px;
-  bottom: -46px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 180px;
-  line-height: 1;
-  color: #ffffff12;
-  pointer-events: none;
 }
 .flip-in {
   transform-origin: 50% 50%;
-  animation: cardTurn 0.6s var(--ease-out) both;
+  animation: cardTurn 240ms var(--ease-out) both;
 }
 @keyframes cardTurn {
   from {
-    opacity: 0.2;
-    transform: perspective(900px) rotateY(-100deg) scale(0.9);
+    opacity: 0;
+    transform: scale(0.98);
   }
 }
 .question-card-top {
@@ -517,14 +440,11 @@
   color: var(--lavender-pale);
 }
 .question-card .question {
-  position: relative;
-  z-index: 1;
   flex: 0 1 auto;
   min-height: 0;
-  margin: auto 0;
   overflow-y: auto;
-  font-size: clamp(24px, 7.4vw, 34px);
-  line-height: 1.16;
+  font-size: clamp(22px, 6.4vw, 28px);
+  line-height: 1.18;
   font-weight: 600;
   color: var(--cream);
   text-wrap: pretty;
@@ -540,16 +460,9 @@
   flex: none;
   padding: 12px 14px 10px;
   border-radius: 22px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 31px, #c6acff55 31px 32px) 0
-      46px / 100% calc(100% - 70px) no-repeat,
-    var(--cream);
+  background: var(--cream);
   color: var(--ink-text);
-  box-shadow:
-    0 5px 0 #c6acff,
-    0 14px 28px -14px #000;
-  rotate: -0.6deg;
-  animation: viewIn 0.45s 0.22s var(--ease-out) both;
+  box-shadow: 0 4px 0 #c6acff;
 }
 .answer-note:focus-within {
   box-shadow:
@@ -602,11 +515,6 @@
   font-weight: 600;
   color: #7a68a8;
 }
-.action-dock .hide-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 20px;
-}
 
 /* ---------- Handoff ---------- */
 .handoff-stage,
@@ -644,46 +552,16 @@
   overflow: hidden;
   isolation: isolate;
   box-shadow: 0 18px 40px -16px #8657f4;
-  animation: sealAway 0.6s var(--ease-pop) both;
+  animation: sealAway 240ms var(--ease-out) both;
 }
 @keyframes sealAway {
   from {
-    transform: scale(1.5) rotate(6deg);
     opacity: 0;
   }
 }
 .handoff-card .stamp {
   color: var(--mint);
   background: #140d2799;
-}
-.handoff-pass {
-  position: relative;
-  width: 220px;
-  height: 80px;
-}
-.handoff-pass .hand {
-  position: absolute;
-  bottom: 0;
-  width: 46px;
-  height: 30px;
-  border-radius: 24px 24px 12px 12px;
-  background: var(--lavender);
-}
-.handoff-pass .hand.left {
-  left: 10px;
-  rotate: 12deg;
-}
-.handoff-pass .hand.right {
-  right: 10px;
-  rotate: -12deg;
-  background: var(--sun);
-}
-.handoff-pass .travel {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  margin-left: -17px;
-  animation: passPhone 2.4s ease-in-out infinite;
 }
 
 /* ---------- Online waiting ---------- */
@@ -791,7 +669,7 @@
     inset 0 0 0 2px color-mix(in srgb, var(--tint) 55%, transparent),
     0 5px 0 color-mix(in srgb, var(--tint) 40%, #0b0618),
     0 14px 24px -14px #000;
-  animation: cardDeal 0.5s var(--ease-pop) both;
+  animation: cardDeal 240ms var(--ease-out) both;
   transition:
     transform 0.2s var(--ease-pop),
     box-shadow 0.2s;
@@ -805,9 +683,7 @@
 .name-card .avatar {
   transition: transform 0.3s var(--ease-pop);
 }
-.name-card:not(:disabled):hover .avatar {
-  transform: rotate(-6deg) scale(1.05);
-}
+
 .name-card-num {
   position: absolute;
   left: 12px;
@@ -868,14 +744,14 @@
   border-radius: 50%;
   background: var(--mint);
   color: var(--ink-text);
-  animation: popIn 0.4s var(--ease-pop) both;
+  animation: popIn 240ms var(--ease-out) both;
 }
 
 /* ---------- Discussion ---------- */
 .original-banner {
   position: relative;
   flex: none;
-  padding: 14px 76px 16px 16px;
+  padding: 14px 16px 16px;
   border-radius: 24px;
   background:
     radial-gradient(70% 90% at 100% 100%, #8657f4aa, transparent 70%),
@@ -883,7 +759,7 @@
   box-shadow:
     0 16px 34px -18px #ff4fa3,
     inset 0 1.5px 0 #ffffff55;
-  animation: cardDeal 0.5s var(--ease-pop) both;
+  animation: cardDeal 240ms var(--ease-out) both;
 }
 .banner-label,
 .bubble-label {
@@ -901,12 +777,6 @@
   font-weight: 600;
   text-wrap: pretty;
 }
-.banner-mascot {
-  position: absolute;
-  right: 8px;
-  bottom: -6px;
-  rotate: 8deg;
-}
 .answer-thread {
   flex: 1;
   min-height: 0;
@@ -923,7 +793,7 @@
   align-items: flex-end;
   gap: 8px;
   max-width: 92%;
-  animation: bubbleIn 0.45s var(--ease-pop) both;
+  animation: bubbleIn 240ms var(--ease-out) both;
 }
 .answer-card.right {
   flex-direction: row-reverse;
@@ -932,7 +802,7 @@
 @keyframes bubbleIn {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.85);
+    transform: translateY(6px);
   }
 }
 .answer-bubble {
@@ -974,56 +844,18 @@
   gap: 18px;
   overflow: hidden;
 }
-.spotlight-sweep {
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  width: 260px;
-  height: 140%;
-  translate: -50% 0;
-  background: linear-gradient(180deg, #fff3, #ff4fa31a 60%, transparent);
-  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
-  transform-origin: 50% 0;
-  animation: sweep 1.3s ease-in-out both;
-}
 @keyframes sweep {
-  0% {
-    transform: rotate(-35deg);
+  from {
     opacity: 0;
   }
-  30% {
-    opacity: 1;
-  }
-  60% {
-    transform: rotate(25deg);
-  }
-  100% {
-    transform: rotate(0deg);
-  }
 }
-.drumroll-mascot {
-  position: relative;
-  animation: shiver 0.18s linear infinite;
-}
-.drumroll-mascot .mascot-pupils {
-  animation: dart 0.5s steps(2) infinite !important;
-}
-@keyframes dart {
-  50% {
-    transform: translateX(-10px);
-  }
-}
-@keyframes shiver {
-  50% {
-    transform: translateX(1.5px) rotate(0.6deg);
-  }
-}
+
 .drumroll-text {
   position: relative;
   font-family: var(--font-display);
   font-weight: 650;
   font-size: 30px;
-  animation: viewIn 0.5s 0.15s var(--ease-out) both;
+  animation: viewIn 240ms 120ms var(--ease-out) both;
 }
 .drumroll-skip {
   position: absolute;
@@ -1031,14 +863,6 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--text-3);
-}
-.reveal-spotlight {
-  position: absolute;
-  inset: -40px -20px auto;
-  height: 70%;
-  background: radial-gradient(50% 50% at 50% 55%, #ff4fa32e, transparent 70%);
-  pointer-events: none;
-  animation: fade 0.8s both;
 }
 .reveal-title {
   display: inline-block;
@@ -1048,13 +872,12 @@
   text-shadow:
     0 4px 0 var(--pink-deep),
     0 12px 30px #ff4fa388;
-  transform: rotate(-2.5deg);
-  animation: slam 0.5s var(--ease-pop) both;
+  animation: slam 240ms var(--ease-out) both;
 }
 @keyframes slam {
   from {
     opacity: 0;
-    transform: rotate(-12deg) scale(1.8);
+    transform: scale(1.06);
   }
 }
 .screen-reveal .heading h1 {
@@ -1069,7 +892,7 @@
   background: var(--lavender-pale);
   color: var(--ink-text);
   box-shadow: 0 4px 0 #a98ef0;
-  animation: bubbleIn 0.45s 0.15s var(--ease-pop) both;
+  animation: bubbleIn 240ms 120ms var(--ease-out) both;
 }
 .normal-bubble .bubble-label {
   color: var(--violet-deep);
@@ -1106,7 +929,7 @@
     inset 0 0 0 2px #ff4fa399,
     0 0 40px -8px #ff4fa366,
     0 20px 40px -20px #000;
-  animation: cardTurn 0.6s 0.1s var(--ease-out) both;
+  animation: cardTurn 240ms 100ms var(--ease-out) both;
 }
 .impostor-head {
   display: flex;
@@ -1114,7 +937,7 @@
   gap: 14px;
 }
 .impostor-avatar {
-  animation: popIn 0.6s 0.3s var(--ease-pop) both;
+  animation: popIn 240ms 120ms var(--ease-out) both;
 }
 .impostor-head h2 {
   font-size: 28px;
@@ -1153,7 +976,7 @@
   border-radius: 20px 20px 6px 20px;
   background: linear-gradient(135deg, var(--pink-hi), var(--pink) 60%, #e0358a);
   box-shadow: 0 4px 0 var(--pink-edge);
-  animation: bubbleIn 0.45s 0.45s var(--ease-pop) both;
+  animation: bubbleIn 240ms 120ms var(--ease-out) both;
 }
 .revealed-question {
   font-family: var(--font-display);
@@ -1166,7 +989,7 @@
   font-weight: 600;
   font-style: italic;
   color: var(--lavender-pale);
-  animation: viewIn 0.4s 0.6s var(--ease-out) both;
+  animation: viewIn 240ms 120ms var(--ease-out) both;
 }
 .their-answer span {
   display: block;
@@ -1199,14 +1022,11 @@
   color: var(--pink);
   margin-top: -6px;
 }
-.mascot.is-searching .mascot-pupils {
-  animation: dart 0.9s ease-in-out infinite !important;
-}
 .variation-hint {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--text-2);
-  animation: viewIn 0.4s 0.55s var(--ease-out) both;
+  animation: viewIn 240ms 120ms var(--ease-out) both;
 }
 .lineup {
   flex: none;
@@ -1230,7 +1050,7 @@
 }
 .lineup-face.sneaky {
   opacity: 1;
-  animation: popIn 0.5s 0.7s var(--ease-pop) both;
+  animation: popIn 240ms 120ms var(--ease-out) both;
 }
 .lineup-face.current {
   background: #ff4fa340;

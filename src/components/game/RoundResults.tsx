@@ -73,9 +73,6 @@ export function RoundDiscussion({
       <div className="original-banner original-panel">
         <span className="banner-label">{t("original")}</span>
         <h2 className="question">{original}</h2>
-        <span className="banner-mascot" aria-hidden="true">
-          <Mascot size={56} />
-        </span>
       </div>
       <div className="answer-thread scroll-region" key={view.current}>
         {view.items.map(([uid, a], i) => {
@@ -160,7 +157,6 @@ export function RoundReveal({
           onClick={() => setIntro(false)}
           aria-label={t("skip")}
         >
-          <span className="spotlight-sweep" aria-hidden="true" />
           <Mascot size={150} className="drumroll-mascot" />
           <span className="drumroll-text">
             {t(entries.length > 1 ? "revealIntroMany" : "revealIntro")}
@@ -212,7 +208,6 @@ export function RoundReveal({
         )
       }
     >
-      <div className="reveal-spotlight" aria-hidden="true" />
       <Heading
         kicker={`${t("round")} ${round} · ${t("revealLabel")}`}
         title={<span className="reveal-title">{t("revealTitle")}</span>}

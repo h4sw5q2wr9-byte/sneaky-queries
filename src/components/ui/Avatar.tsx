@@ -40,13 +40,11 @@ const EYE_Y = [33, 30, 28, 32, 34, 35, 40, 32, 31, 32];
 
 export function Avatar({
   slot,
-  name,
   size = 48,
   masked = false,
   className = "",
 }: {
   slot: number;
-  name?: string;
   size?: number;
   masked?: boolean;
   className?: string;
@@ -54,7 +52,6 @@ export function Avatar({
   const i = ((slot % 10) + 10) % 10;
   const look = i % 2 ? -3 : 3;
   const y = EYE_Y[i];
-  const initial = name ? Array.from(name.trim())[0]?.toUpperCase() : "";
   return (
     <span
       className={`avatar ${className}`}
@@ -93,7 +90,6 @@ export function Avatar({
           </g>
         )}
       </svg>
-      {initial && <span className="avatar-initial">{initial}</span>}
     </span>
   );
 }

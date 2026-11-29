@@ -214,15 +214,7 @@ export function PassPlay({
         >
           <div className="handoff-stage">
             <div className="handoff-card" aria-hidden="true">
-              <span className="sealed-pattern" />
               <span className="stamp locked-stamp">{t("lockedStamp")}</span>
-            </div>
-            <div className="handoff-pass" aria-hidden="true">
-              <span className="hand left" />
-              <span className="mini-phone travel">
-                <span className="phone-q">?</span>
-              </span>
-              <span className="hand right" />
             </div>
             <h1>{t(allDone ? "localAllAnswered" : "localHandoffTitle")}</h1>
             <p>{t(allDone ? "localAllAnsweredSub" : "localHandoffSub")}</p>

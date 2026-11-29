@@ -1,50 +1,23 @@
-/* ---------- Software keyboard open: keep the answer & action in view ---------- */
-.app-shell[data-keyboard="true"] .top-bar,
-.app-shell[data-keyboard="true"] .emulator-banner,
-.app-shell[data-keyboard="true"] .heading p,
-.app-shell[data-keyboard="true"] .heading .kicker,
-.app-shell[data-keyboard="true"] .setup-progress,
-.app-shell[data-keyboard="true"] .question-card-top,
-.app-shell[data-keyboard="true"] .question-round,
-.app-shell[data-keyboard="true"] .answer-hint,
-.app-shell[data-keyboard="true"] .manage-link {
-  display: none;
-}
-.app-shell[data-keyboard="true"] .screen-body {
-  gap: 8px;
-  padding-top: 8px;
-}
-.app-shell[data-keyboard="true"] .heading h1 {
-  font-size: 22px;
-}
-.app-shell[data-keyboard="true"] .question-card {
-  flex: 0 1 auto;
-  padding: 10px 14px;
-  border-radius: 20px;
-  gap: 4px;
-}
-.app-shell[data-keyboard="true"] .question-card .question {
-  font-size: 18px;
-}
-.app-shell[data-keyboard="true"] .answer-note {
-  padding: 8px 12px;
-  rotate: 0deg;
-}
-.app-shell[data-keyboard="true"] .answer-note textarea {
-  min-height: 34px;
-  max-height: 66px;
-  font-size: 17px;
-}
-.app-shell[data-keyboard="true"] .action-dock {
-  padding-top: 6px;
-  padding-bottom: 8px;
-}
-.app-shell[data-keyboard="true"] .name-tag.big .name-tag-hello {
-  display: none;
-}
-
 /* ---------- Short screens (iPhone SE and smaller) ---------- */
 @media (max-height: 700px) {
+  /* Answer screen: keep the field and Lock button above a 4.7" keyboard. */
+  .question-card {
+    max-height: min(26svh, 200px);
+    padding: 12px 14px 14px;
+    gap: 8px;
+  }
+  .question-card .question {
+    font-size: 21px;
+  }
+  .answer-layout {
+    gap: 10px;
+  }
+  .answer-note {
+    padding: 10px 12px 8px;
+  }
+  .answer-note .answer-hint {
+    display: none;
+  }
   .heading h1 {
     font-size: 26px;
   }

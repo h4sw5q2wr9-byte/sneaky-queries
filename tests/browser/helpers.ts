@@ -253,4 +253,60 @@ export async function expectScreenFit(page: Page, allowInternalScroll = false) {
   expect(result.documentScroll).toBe(false);
   expect(result.clippedActions).toEqual([]);
   if (!allowInternalScroll) expect(result.internal).toEqual([]);
+  expect(await page.evaluate(findOverlaps)).toEqual([]);
+}
+
+/** Visible text and controls whose boxes overlap (ignores decorative
+ * aria-hidden art, content behind an open modal, and clipped overflow). */
+function findOverlaps() {
+  const sel =
+    "button, a, input, textarea, select, h1, h2, h3, p, label, .kicker, .seat-name, .seat-status, .answer-name, .name-card-title, .name-card-status, .setup-summary > span, .live-chip, .toast";
+  const modal = document.querySelector('[aria-modal="true"]');
+  const els = [...(modal || document).querySelectorAll(sel)].filter(
+    (el: Element) => {
+      if (el.closest('[aria-hidden="true"], .sr-only')) return false;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || +cs.opacity === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    },
+  );
+  // Visible part of an element: its box clipped by scrolling/clipping ancestors.
+  const visible = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    let box = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (
+        /(auto|scroll|hidden|clip)/.test(
+          cs.overflow + cs.overflowX + cs.overflowY,
+        )
+      ) {
+        const q = p.getBoundingClientRect();
+        box = {
+          l: Math.max(box.l, q.left),
+          t: Math.max(box.t, q.top),
+          r: Math.min(box.r, q.right),
+          b: Math.min(box.b, q.bottom),
+        };
+      }
+    }
+    return box;
+  };
+  const out: string[] = [];
+  for (let i = 0; i < els.length; i++)
+    for (let j = i + 1; j < els.length; j++) {
+      const a = els[i],
+        b = els[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      const r = visible(a),
+        s = visible(b);
+      const w = Math.min(r.r, s.r) - Math.max(r.l, s.l);
+      const h = Math.min(r.b, s.b) - Math.max(r.t, s.t);
+      if (w > 2 && h > 2)
+        out.push(
+          `${a.tagName}.${a.className} "${(a.textContent || "").trim().slice(0, 24)}" × ${b.tagName}.${b.className} "${(b.textContent || "").trim().slice(0, 24)}"`,
+        );
+    }
+  return out;
 }
