@@ -452,7 +452,7 @@ export default function App() {
                   onClick={() => go("home")}
                 >
                   <Mascot size={34} animated={false} />
-                  <span>Sneaky Queries</span>
+                  <span>sneaky queries</span>
                 </button>
               ))
             )}

@@ -83,7 +83,7 @@
   display: grid;
   place-items: center;
   min-width: 34px;
-  height: 28px;
+  height: 31px;
   padding: 0 8px;
   border-radius: 10px;
   background: var(--pink);

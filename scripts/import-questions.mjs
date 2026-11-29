@@ -22,6 +22,11 @@ const approvedPath = "content/approved/questions.json";
 const approved = existsSync(approvedPath)
   ? JSON.parse(readFileSync(approvedPath, "utf8")).questions
   : [];
+// Ids the owner turned down are permanent too and may not be reused.
+const rejectedPath = "content/rejected.json";
+const rejectedIds = existsSync(rejectedPath)
+  ? JSON.parse(readFileSync(rejectedPath, "utf8")).questions.map((q) => q.id)
+  : [];
 const otherStaged = readdirSync("content/staging")
   .filter((f) => f.endsWith(".json") && f !== `${batch}.json`)
   .flatMap(
@@ -32,7 +37,7 @@ const otherStaged = readdirSync("content/staging")
 const { rows } = parseDelimited(readFileSync(file, "utf8"));
 const result = validateRows(rows, {
   categories: categories.map((c) => c.id),
-  approvedIds: new Set(approved.map((q) => q.id)),
+  approvedIds: new Set([...approved.map((q) => q.id), ...rejectedIds]),
   otherStagedIds: new Set(otherStaged.map((q) => q.id)),
   existing: [...approved, ...otherStaged],
 });

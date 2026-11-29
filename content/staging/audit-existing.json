@@ -88,23 +88,6 @@
       "warnings": []
     },
     {
-      "id": "au007",
-      "category": "food",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Wat is de perfecte middernachtsnack?",
-        "impostor": "Welke snack heb je altijd in huis?"
-      },
-      "en": {
-        "normal": "What's the perfect midnight snack?",
-        "impostor": "Which snack do you always have at home?"
-      },
-      "notes": "Reworked from food-002",
-      "warnings": []
-    },
-    {
       "id": "au008",
       "category": "food",
       "type": "word",
@@ -360,23 +343,6 @@
       "warnings": []
     },
     {
-      "id": "au025",
-      "category": "opinions",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Welke uitvinding is het meest onderschat?",
-        "impostor": "Zonder welke uitvinding kun je niet leven?"
-      },
-      "en": {
-        "normal": "What's the most underrated invention?",
-        "impostor": "Which invention could you not live without?"
-      },
-      "notes": "Reworked from opinions-001",
-      "warnings": []
-    },
-    {
       "id": "au026",
       "category": "childhood",
       "type": "word",
@@ -578,23 +544,6 @@
         "impostor": "Which series would you recommend to anyone?"
       },
       "notes": "Reworked from culture-008",
-      "warnings": []
-    },
-    {
-      "id": "au039",
-      "category": "what_if",
-      "type": "word",
-      "pack": "clean",
-      "difficulty": "medium",
-      "nl": {
-        "normal": "Welke superkracht is het handigst?",
-        "impostor": "Welke superkracht zou je gebruiken om mensen te foppen?"
-      },
-      "en": {
-        "normal": "Which superpower would be the most useful?",
-        "impostor": "Which superpower would you use for pranks?"
-      },
-      "notes": "Reworked from culture-009",
       "warnings": []
     },
     {

@@ -152,28 +152,14 @@
 
 /* ---------- Brand ---------- */
 .wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
+  display: inline-block;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 50px;
-  line-height: 0.86;
-  letter-spacing: -0.02em;
-}
-.wordmark-top {
+  font-weight: 650;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -0.015em;
   color: var(--cream);
-  text-shadow:
-    0 4px 0 var(--pink-deep),
-    0 10px 26px #ff4fa366;
-}
-.wordmark-bottom {
-  color: var(--pink);
-  -webkit-text-stroke: 0;
-  text-shadow:
-    0 4px 0 #4a1f8f,
-    0 10px 26px #8657f466;
-  margin-left: 0.5em;
+  white-space: nowrap;
 }
 .mascot {
   overflow: visible;

@@ -220,6 +220,13 @@ describe("repository content", () => {
     );
     expect(all.length).toBeGreaterThan(0);
     expect(new Set(all.map((q) => q.id)).size).toBe(all.length);
+    const rejected = JSON.parse(readFileSync("content/rejected.json", "utf8"))
+      .questions as { id: string }[];
+    for (const r of rejected)
+      expect(
+        all.map((q) => q.id),
+        `${r.id} was rejected`,
+      ).not.toContain(r.id);
     for (const q of all) {
       expect(ids).toContain(q.category);
       expect(q.nl.normal && q.nl.impostor).toBeTruthy();

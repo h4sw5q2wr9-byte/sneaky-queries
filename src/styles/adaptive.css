@@ -33,10 +33,10 @@
   }
   .hero-mascot {
     width: 124px;
-    height: 104px;
+    height: 112px;
   }
   .wordmark {
-    font-size: 44px;
+    font-size: 40px;
   }
   .hero-tagline {
     font-size: 17px;
@@ -162,7 +162,7 @@
   }
   .hero-mascot {
     width: 96px;
-    height: 80px;
+    height: 87px;
   }
   .float-q,
   .float-spark {
@@ -254,7 +254,7 @@
   }
   .progress-ring .mascot {
     width: 70px;
-    height: 58px;
+    height: 63px;
   }
   .name-card .avatar,
   .name-card .avatar svg {
@@ -328,10 +328,10 @@
   }
   .hero-mascot {
     width: 176px;
-    height: 147px;
+    height: 159px;
   }
   .wordmark {
-    font-size: 56px;
+    font-size: 50px;
   }
   .mode-card {
     min-height: 214px;
