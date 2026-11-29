@@ -1,5 +1,16 @@
-import { ArrowRight, HelpCircle, KeyRound, Sparkles } from "lucide-react";
-import { translate } from "../lib/i18n";
+import {
+  ArrowRight,
+  HelpCircle,
+  KeyRound,
+  Play,
+  RotateCcw,
+  Smartphone,
+  Users,
+} from "lucide-react";
+import { format, translate } from "../lib/i18n";
+import { localMembers } from "../lib/local";
+import type { LocalGame } from "../lib/local";
+import { Button } from "../components/ui/Button";
 import type { StringKey } from "../lib/i18n";
 import type { Locale } from "../lib/types";
 import { Mascot, Wordmark } from "../components/brand/Mascot";
@@ -37,13 +48,17 @@ function PassArt() {
 
 export function Home({
   locale,
+  savedGame,
   onOnline,
   onLocal,
+  onNewGame,
   onHelp,
 }: {
   locale: Locale;
+  savedGame: LocalGame | null;
   onOnline: () => void;
   onLocal: () => void;
+  onNewGame: () => void;
   onHelp: () => void;
 }) {
   const t = (k: StringKey) => translate(locale, k);
@@ -61,52 +76,79 @@ export function Home({
           {t("hero1")} <em>{t("hero2")}</em>
         </p>
       </div>
-      <div className="mode-picker">
-        <button
-          type="button"
-          className="mode-card mode-online"
-          aria-label={t("onlineMode")}
-          onClick={() => {
-            sound.tap();
-            onOnline();
-          }}
-        >
-          <OnlineArt />
-          <span className="mode-text">
-            <strong>{t("onlineMode")}</strong>
-            <small>{t("onlineSub")}</small>
-          </span>
-          <span className="mode-go">
-            <ArrowRight size={17} />
-          </span>
-        </button>
-        <button
-          type="button"
-          className="mode-card mode-pass"
-          aria-label={t("passPlay")}
-          onClick={() => {
-            sound.tap();
-            onLocal();
-          }}
-        >
-          <PassArt />
-          <span className="mode-text">
-            <strong>{t("passPlay")}</strong>
-            <small>{t("passPlaySub")}</small>
-          </span>
-          <span className="mode-go">
-            <ArrowRight size={17} />
-          </span>
-        </button>
-      </div>
+      {savedGame ? (
+        <div className="resume">
+          <div className="resume-head">
+            <span className="pip-row" aria-hidden="true">
+              {Object.values(localMembers(savedGame)).map((m) => (
+                <Avatar key={m.slot} slot={m.slot} size={30} />
+              ))}
+            </span>
+            <span className="resume-round">
+              <Smartphone size={15} />
+              {format(locale, "roundInProgress", { n: savedGame.round })}
+            </span>
+          </div>
+          <div className="resume-actions">
+            <Button variant="secondary" onClick={onNewGame}>
+              <RotateCcw size={18} />
+              {t("newGame")}
+            </Button>
+            <Button onClick={onLocal}>
+              <Play size={18} />
+              {t("continueGame")}
+            </Button>
+          </div>
+          <button type="button" className="resume-online" onClick={onOnline}>
+            <Users size={16} />
+            {t("onlineMode")}
+          </button>
+        </div>
+      ) : (
+        <div className="mode-picker">
+          <button
+            type="button"
+            className="mode-card mode-online"
+            aria-label={t("onlineMode")}
+            onClick={() => {
+              sound.tap();
+              onOnline();
+            }}
+          >
+            <OnlineArt />
+            <span className="mode-text">
+              <strong>{t("onlineMode")}</strong>
+              <small>{t("onlineSub")}</small>
+            </span>
+            <span className="mode-go">
+              <ArrowRight size={17} />
+            </span>
+          </button>
+          <button
+            type="button"
+            className="mode-card mode-pass"
+            aria-label={t("passPlay")}
+            onClick={() => {
+              sound.tap();
+              onLocal();
+            }}
+          >
+            <PassArt />
+            <span className="mode-text">
+              <strong>{t("passPlay")}</strong>
+              <small>{t("passPlaySub")}</small>
+            </span>
+            <span className="mode-go">
+              <ArrowRight size={17} />
+            </span>
+          </button>
+        </div>
+      )}
       <div className="home-foot">
         <button type="button" className="how-pill" onClick={onHelp}>
           <HelpCircle size={17} />
           {t("navHow")}
         </button>
-        <span className="home-facts">
-          <Sparkles size={13} /> 3–10 · {t("free")}
-        </span>
       </div>
     </section>
   );

@@ -180,9 +180,13 @@ export function AnswerReveal({
         )
       }
     >
-      <div className="original-banner original-panel">
-        <span className="banner-label">
-          {t("round")} {round} · {t("original")}
+      {/* Big moment #2: the original question lands. */}
+      <div className="original-banner original-panel big-banner">
+        <span className="banner-head">
+          <Mascot size={40} className="react-glance" />
+          <span className="banner-label">
+            {t("round")} {round} · {t("original")}
+          </span>
         </span>
         <h2 className="question">{question}</h2>
       </div>
@@ -279,7 +283,7 @@ export function PointVote({
           </>
         }
       >
-        <Heading kicker={t("pointTitle")} title={t("whoAccused")} />
+        <Heading title={t("whoAccused")} />
         <div className="accuse-grid" role="group" aria-label={t("whoAccused")}>
           {players.map((p, i) => (
             <button
@@ -324,7 +328,6 @@ export function PointVote({
           <>
             <Mascot size={130} className="point-mascot" />
             <h1>{t("pointTitle")}</h1>
-            <p>{t("pointSub")}</p>
           </>
         ) : (
           <span
@@ -344,7 +347,6 @@ export function PointVote({
 /** The payoff: who was accused, whether the group won, and the questions. */
 export function VerdictReveal({
   locale,
-  round,
   normalQuestion,
   impostorQuestion,
   type,
@@ -356,7 +358,6 @@ export function VerdictReveal({
   onSetup,
 }: {
   locale: Locale;
-  round: number;
   normalQuestion: string;
   impostorQuestion: string;
   type: AnswerType;
@@ -388,7 +389,7 @@ export function VerdictReveal({
           onClick={() => setBeat(false)}
           aria-label={t("skip")}
         >
-          <Mascot size={140} className="drumroll-mascot" />
+          <Mascot size={140} mood="shocked" className="drumroll-mascot" />
           <span className="drumroll-text">{t("tooClose")}</span>
           <span className="drumroll-sub">{t("tooCloseSub")}</span>
           <span className="drumroll-skip">{t("skip")} →</span>
@@ -443,14 +444,16 @@ export function VerdictReveal({
     >
       {result.groupWins && <Burst />}
       <Heading
-        kicker={`${t("round")} ${round} · ${t("revealLabel")}`}
         title={<span className="reveal-title verdict-title">{title}</span>}
         sub={sub}
       />
       <div className="impostor-stage scroll-region">
         <article className="impostor-card">
-          <span className="impostor-count">
-            {t(impostors.length > 1 ? "theImpostors" : "theImpostor")}
+          <span className="impostor-head-row">
+            <span className="impostor-count">
+              {t(impostors.length > 1 ? "theImpostors" : "theImpostor")}
+            </span>
+            <Mascot size={52} mood="shocked" className="verdict-mascot" />
           </span>
           <div className="impostor-row">
             {impostors.map((id) => (
@@ -458,12 +461,18 @@ export function VerdictReveal({
                 key={id}
                 className={`impostor-person ${result.escaped.includes(id) ? "escaped" : "caught"}`}
               >
-                <Avatar
-                  slot={slotOf(players, id)}
-                  size={impostors.length > 1 ? 54 : 68}
-                  masked
-                  className="impostor-avatar"
-                />
+                {/* Big moment #3: the cover flips away, the mask is revealed. */}
+                <span className="unmask">
+                  <Avatar
+                    slot={slotOf(players, id)}
+                    size={impostors.length > 1 ? 64 : 92}
+                    masked
+                    className="impostor-avatar"
+                  />
+                  <span className="unmask-cover" aria-hidden="true">
+                    ?
+                  </span>
+                </span>
                 <h2>{name(id)}</h2>
                 {answers[id] !== undefined && (
                   <span className="impostor-answer">

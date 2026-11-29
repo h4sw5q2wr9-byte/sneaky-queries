@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.0 M1.6: navigation, glanceable screens, three big moments (in review)
+
+- **Top-left button:**
+  - In setup it goes back one step.
+  - During a game it is "Leave game" (exit icon), confirmed with "Leave game" / "Keep playing". Online rooms use the same labels.
+  - After leaving a Pass & Play game, Home shows the players and the round, with "Continue game" or "New game" (same players, back to setup).
+- **See, don't read:**
+  - Helper subtitles, explanations and small print are removed.
+  - Name cards show a hand or lock icon instead of text.
+  - Progress shows as avatars and "2/5".
+  - The setup summary shows only the question count.
+- **No envelope:** the hidden question is a plain card with a lock.
+- **Three big moments**, with the rest of the app staying calm:
+  - Your question turns over and the mascot pops in and glances.
+  - The original question lands with weight.
+  - The impostor is unmasked: a "?" cover spins away, the masked avatar bursts out, the mascot gasps, the verdict slams in, with confetti when the impostor is caught.
+  - All of these switch off under Reduce Motion.
+
 ## 3.0 M1.5: calmer UI (in review)
 
 - **Calmer:** decorative loops are gone (drifting orbs, bobbing mascot, floating question marks, card wobble, spinning signals). Every entrance is a short fade-up (≤240 ms) with no bounce. Tilts, glows, lined paper, the sealed-card flap and pattern, and the mascot over the original question are removed.

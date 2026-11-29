@@ -54,13 +54,6 @@
   .cover-head h1 {
     font-size: 23px;
   }
-  .sealed-label {
-    bottom: 44px;
-    font-size: 17px;
-  }
-  .sealed-hint {
-    bottom: 18px;
-  }
   .seat {
     min-height: 100px;
   }
@@ -267,14 +260,6 @@
   .name-card .avatar svg {
     width: 46px !important;
     height: 46px !important;
-  }
-  .sealed-mascot .mascot {
-    width: 92px;
-    height: 77px;
-  }
-  .seal {
-    width: 62px;
-    height: 62px;
   }
   .category-chip {
     min-height: 42px;

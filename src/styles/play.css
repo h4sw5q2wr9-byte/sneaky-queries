@@ -322,49 +322,6 @@
   transform: scale(0.97);
 }
 
-.seal {
-  position: absolute;
-  left: 50%;
-  top: 42%;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: var(--pink);
-  box-shadow: 0 5px 0 var(--pink-edge);
-}
-.seal span {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 24px;
-  color: white;
-  text-shadow: 0 2px 0 var(--pink-edge);
-}
-.sealed-label {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 52px;
-  text-align: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.22em;
-  color: var(--cream);
-}
-.sealed-hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 22px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffffbb;
-}
-
 /* ---------- Answer ---------- */
 /* The answer field and its Lock button sit directly under the question,
    in the top part of the screen. Their position never depends on the

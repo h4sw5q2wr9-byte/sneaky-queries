@@ -213,7 +213,6 @@ export function Lobby({
               </span>
             ))}
           </div>
-          <span className="ticket-hint">{t("shareHint")}</span>
         </div>
         <div className="ticket-stub">
           <IconButton label={t("copy")} onClick={() => void copy()}>
@@ -381,11 +380,9 @@ export function OnlineRound({
       <>
         <SecretCard
           locale={locale}
-          roundLabel={roundLabel}
           name={me.nickname}
           slot={me.slot}
           coverTitle={t("onlineCoverTitle")}
-          coverSub={t("onlineCoverSub")}
           question={assignment}
           revealed={revealed}
           onReveal={() => setRevealed(true)}
@@ -406,11 +403,7 @@ export function OnlineRound({
   return (
     <>
       <Screen name="waiting" className="waiting-screen">
-        <Heading
-          kicker={roundLabel}
-          title={t("waitingTitle")}
-          sub={t("waitingSub")}
-        />
+        <Heading kicker={roundLabel} title={t("waitingTitle")} />
         <div className="waiting-stage">
           <div
             className="progress-ring"
