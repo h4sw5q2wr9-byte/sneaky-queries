@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0: solo test mode, Dutch only, question fixes (in review)
+
+- **Solo test mode** (`?test=1`, labelled "TEST MODE"):
+  - Fully local, with no Firebase.
+  - 2–9 bots join, get ready, answer after random delays (a word from a list, a plausible number for the question, or a random player) and vote randomly.
+  - Controls: bot count, speed (normal/fast), "make me impostor / normal / random" and impostor count.
+  - Online-style flow: lobby → secret question → waiting → one-by-one reveal → secret vote → verdict with vote tally.
+  - Bot answerers are plug-ins per answer type (`src/lib/testmode/bots.ts`).
+- **Dutch only:** the EN/NL switch is hidden and the game is always Dutch. English stays in the code and data, reachable with `?lang=en` (used by the automated tests).
+- **Home:** mode cards show just their title; the explanation lines and arrows are removed.
+- **Questions:**
+  - au032 replaced: "Welke film kun je eindeloos opnieuw kijken?" / "Welke film zou je iedereen aanraden?".
+  - Guide rule added: everyone must have an answer right away.
+  - Category `whatif` renamed to `what_if`.
+
 ## 3.0 M1.6: navigation, glanceable screens, three big moments (in review)
 
 - **Top-left button:**

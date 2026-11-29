@@ -11,7 +11,8 @@ A question set is **one normal question** (most players) and **one impostor ques
 5. **No yes/no questions.** "Do you…?" / "Ben je…?" gives everyone the same two answers.
 6. **Everyone can answer.** No questions only some people can answer (pets, siblings, a car), unless the answer can be "none / 0".
 7. **Don't assume everyone does a certain activity.** Not everyone dances, sings along, drinks, drives, games or has a partner. "Van welk liedje ga je dansen?" leaves out people who don't dance, and their answer gives them away for the wrong reason. Ask about things everyone has an opinion on ("Welk liedje kent iedereen?"), or phrase it so not doing it is a normal answer.
-8. **No questions that single someone out** in a hurtful way, especially player questions. Teasing, yes; humiliating, no.
+8. **Everyone has an answer right away.** No situational questions that many players can't answer on the spot ("Wat eet je als je ziek bent?", "Wat doe je na een concert?"). If someone has to think "that never happens to me", the question is out.
+9. **No questions that single someone out** in a hurtful way, especially player questions. Teasing, yes; humiliating, no.
 
 ## Answer types
 

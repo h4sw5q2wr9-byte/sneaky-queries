@@ -42,13 +42,17 @@ import {
   StatusScreen,
 } from "./screens/OnlineParty";
 import { PassPlay } from "./screens/PassPlay";
+import { TestMode } from "./screens/TestMode";
 import { SetupFlow } from "./screens/SetupFlow";
 
-type Screen = "home" | "create" | "join" | "config" | "local";
+type Screen = "home" | "create" | "join" | "config" | "local" | "test";
 type SheetKind = "online" | "how" | "settings" | null;
 const params = () => new URLSearchParams(location.search);
+/** Dutch only for now. English stays in the code and the data, and is
+ * reachable with ?lang=en (used by the automated tests). */
+const englishEnabled = params().get("lang") === "en";
 const savedLocale = (): Locale =>
-  localStorage.getItem("sq-locale") === "nl" ? "nl" : "en";
+  englishEnabled && localStorage.getItem("sq-locale") !== "nl" ? "en" : "nl";
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(savedLocale);
@@ -61,7 +65,13 @@ export default function App() {
   const t = useCallback((key: StringKey) => translate(locale, key), [locale]);
   const invite = params().get("room") || "";
   const [screen, setScreen] = useState<Screen>(
-    invite ? "join" : params().get("mode") === "local" ? "local" : "home",
+    invite
+      ? "join"
+      : params().get("test") === "1"
+        ? "test"
+        : params().get("mode") === "local"
+          ? "local"
+          : "home",
   );
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [soundOn, setSoundOn] = useState(sound.enabled);
@@ -149,6 +159,7 @@ export default function App() {
       url.searchParams.set("mode", "local");
       url.searchParams.delete("room");
     } else url.searchParams.delete("mode");
+    if (next !== "test") url.searchParams.delete("test");
     history.replaceState(null, "", url);
     setError("");
     setSheet(null);
@@ -271,7 +282,14 @@ export default function App() {
           loading={loading}
         />
       );
-  } else if (screen === "local")
+  } else if (screen === "test")
+    content = (
+      <TestMode
+        locale={locale}
+        myName={nickname.trim() || (locale === "nl" ? "Jij" : "You")}
+      />
+    );
+  else if (screen === "local")
     content = <PassPlay locale={locale} onPhaseChange={onLocalPhase} />;
   else if (screen === "home")
     content = (
@@ -423,7 +441,10 @@ export default function App() {
                 <b className="toolbar-code">{roomCode}</b>
               </span>
             ) : (
-              !home && (
+              !home &&
+              (screen === "test" ? (
+                <span className="test-chip">{t("testMode")}</span>
+              ) : (
                 <button
                   type="button"
                   className="mini-brand"
@@ -433,24 +454,26 @@ export default function App() {
                   <Mascot size={34} animated={false} />
                   <span>Sneaky Queries</span>
                 </button>
-              )
+              ))
             )}
           </div>
           <div className="top-right">
-            <LanguageToggle
-              locale={locale}
-              disabled={languageDisabled}
-              hint={
-                languageDisabled
-                  ? t(
-                      roomCode && !host
-                        ? "hostChoosesLanguage"
-                        : "languageLocked",
-                    )
-                  : t("partyLanguage")
-              }
-              onChange={changeLanguage}
-            />
+            {englishEnabled && (
+              <LanguageToggle
+                locale={locale}
+                disabled={languageDisabled}
+                hint={
+                  languageDisabled
+                    ? t(
+                        roomCode && !host
+                          ? "hostChoosesLanguage"
+                          : "languageLocked",
+                      )
+                    : t("partyLanguage")
+                }
+                onChange={changeLanguage}
+              />
+            )}
           </div>
         </header>
         {emulator && <div className="emulator-banner">{t("emulator")}</div>}

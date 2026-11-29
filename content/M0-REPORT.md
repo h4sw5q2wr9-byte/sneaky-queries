@@ -89,3 +89,4 @@ Note: with 3 players the player sets drop out of the pool (including ch021), whi
 - **ch005**: English changed to "How old were you when you stopped believing in Santa?". Dutch unchanged.
 - The **20-set starter pool** in section 3 was approved as listed and moved to `approved/questions.json`.
 - **au006** (pizza): the "secretly love" impostor question was too close to the normal one, so the impostor could never be caught. It is changed to "Which pizza topping would you never order?" / "Welke pizzatopping zou je nooit bestellen?" and is now `medium` (was `hard`). The pool table in section 1 still describes the original rework.
+- **au032** (film): replaced by the owner. Normal: "Welke film kun je eindeloos opnieuw kijken?" / "Which movie could you rewatch endlessly?". Impostor: "Welke film zou je iedereen aanraden?" / "Which movie would you recommend to everyone?". Word, medium, clean.

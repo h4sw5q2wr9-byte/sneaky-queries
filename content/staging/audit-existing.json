@@ -582,7 +582,7 @@
     },
     {
       "id": "au039",
-      "category": "whatif",
+      "category": "what_if",
       "type": "word",
       "pack": "clean",
       "difficulty": "medium",
@@ -686,7 +686,7 @@
     },
     {
       "id": "au045",
-      "category": "whatif",
+      "category": "what_if",
       "type": "word",
       "pack": "clean",
       "difficulty": "medium",
@@ -720,7 +720,7 @@
     },
     {
       "id": "au048",
-      "category": "whatif",
+      "category": "what_if",
       "type": "word",
       "pack": "clean",
       "difficulty": "medium",

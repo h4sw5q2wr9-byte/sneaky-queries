@@ -39,6 +39,6 @@
   },
   { "id": "animals", "emoji": "🦊", "nl": "Dieren", "en": "Animals" },
   { "id": "opinions", "emoji": "🔥", "nl": "Meningen", "en": "Opinions" },
-  { "id": "whatif", "emoji": "🔮", "nl": "Wat als…", "en": "What if…" },
+  { "id": "what_if", "emoji": "🔮", "nl": "Wat als…", "en": "What if…" },
   { "id": "weird", "emoji": "🧩", "nl": "Rare vragen", "en": "Weird ones" }
 ]
