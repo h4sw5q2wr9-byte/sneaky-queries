@@ -6,9 +6,9 @@ A commercial-feeling party game, not a web form: deep plum night-time backdrop w
 
 ## Brand
 
-- **Mascot "Sneaky"** (`src/components/brand/Mascot.tsx`): a pink speech bubble with half-lowered lids and eyes glancing sideways, hiding in front of a violet bubble holding the question mark. Two bubbles = same friends, different questions. Recognisable without the title; used as icon, cover art, waiting and reveal character.
-- **Wordmark**: stacked, tilted Fredoka "Sneaky / Queries" with pink and violet drop edges.
-- **Icon**: `public/favicon.svg` is the source; PNGs in `public/icons/` are rendered from it.
+- **Mark (logo D, "masked bubble")** (`src/components/brand/Mascot.tsx`): a candy-pink speech bubble (the question) wearing the impostor eye mask from the player avatars. It also works as the mascot: it glances sideways (`sly`) or goes wide-eyed with an open mouth (`shocked`) at the big moments.
+- **Wordmark:** lowercase "sneaky queries" in Fredoka, cream, on one line.
+- **Icon:** `public/favicon.svg` is the source. The PNGs in `public/icons/` are rendered from it, including a maskable 512 px version on plum.
 
 ## Tokens (`src/styles/base.css`)
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## Logo D and 44 approved questions
+
+- New logo, chosen by the owner: the masked bubble, a pink speech bubble wearing the impostor mask. It's used for the app icon, favicon, top bar and Home, and it is also the mascot reacting at the big moments. The wordmark is lowercase.
+- Batch 02 decisions:
+  - ch028 dropped.
+  - ch038, ch042 and ch037 kept; au039, au025 and au007 skipped.
+  - ch036 wording fixed.
+  - ch040 marked hard.
+  - 24 sets approved, bringing the pool to 44.
+- `content/rejected.json` records turned-down ids, and the importer refuses to reuse them.
+
 ## 3.0: solo test mode, Dutch only, question fixes (in review)
 
 - **Solo test mode** (`?test=1`, labelled "TEST MODE"):

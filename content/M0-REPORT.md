@@ -111,3 +111,11 @@ Note: with 3 players the player sets drop out of the pool (including ch021), whi
 The tool's other warnings are false alarms. ch029 vs ch004 only share "op een schaal van 1 tot 10". ch033 vs au055 only share "de beste leraar", and one is a player question while the other is about animals.
 
 New-rule check (everyone has an answer right away): no clear problems. ch027 (concert ticket for your favourite artist) is borderline but answerable.
+
+### Owner decisions on batch 02 (approved)
+
+- **ch028** dropped: duplicate of au053. Recorded in `content/rejected.json` so the id is never reused.
+- **ch038**, **ch042** and **ch037** kept. **au039**, **au025** and **au007** skipped and moved out of staging.
+- **ch036**: Dutch impostor fixed to "Wie hier geeft nooit toe dat die ongelijk heeft?".
+- **ch040**: kept as is, `hard`. The pet question wasn't used because ch015 already has it.
+- The other 24 batch 02 sets are approved, bringing the approved pool to **44 sets**.
