@@ -62,7 +62,6 @@ export function AnswerInput({
             </button>
           ))}
         </div>
-        <p className="answer-hint">{t("answerHint")}</p>
       </div>
     );
   if (type === "number")
@@ -81,7 +80,6 @@ export function AnswerInput({
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/[^\d.,-]/g, ""))}
         />
-        <p className="answer-hint">{t("answerHint")}</p>
       </div>
     );
   const left = maxLength - value.length;
@@ -116,7 +114,6 @@ export function AnswerInput({
           }
         }}
       />
-      <p className="answer-hint">{t("answerHint")}</p>
     </div>
   );
 }

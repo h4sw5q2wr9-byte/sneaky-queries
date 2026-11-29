@@ -1,5 +1,11 @@
 import type { Locale } from "./types";
 const en = {
+  leaveGame: "Leave game",
+  keepPlaying: "Keep playing",
+  leaveGameConfirm: "Leave this game?",
+  continueGame: "Continue game",
+  newGame: "New game",
+  roundInProgress: "Round {n}",
   rotateTitle: "Turn your phone upright",
   rotateSub: "Sneaky Queries is played in portrait.",
   difficulty: "Difficulty",
@@ -332,6 +338,12 @@ const en = {
   error_joinFailed: "Couldn’t join. Please try again.",
 };
 const nl: typeof en = {
+  leaveGame: "Spel verlaten",
+  keepPlaying: "Verder spelen",
+  leaveGameConfirm: "Dit spel verlaten?",
+  continueGame: "Spel hervatten",
+  newGame: "Nieuw spel",
+  roundInProgress: "Ronde {n}",
   rotateTitle: "Draai je telefoon rechtop",
   rotateSub: "Sneaky Queries speel je staand.",
   difficulty: "Moeilijkheid",

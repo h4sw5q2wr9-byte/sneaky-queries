@@ -101,18 +101,14 @@ export function JoinParty({
               <span className="invite-flag">
                 <PartyPopper size={14} /> {t("invitedTo")}
               </span>
-            ) : (
-              t("onlineMode")
-            )
+            ) : undefined
           }
           title={t("joinTitle")}
-          sub={t("joinSub")}
         />
         <div className="join-scroll scroll-region">
           <div className="field-group">
             <div className="field-title">
               <span>{t("roomCode")}</span>
-              <small>{t("codeHint")}</small>
             </div>
             <CodeInput value={code} onChange={onCode} label={t("roomCode")} />
           </div>

@@ -5,19 +5,24 @@ import { useId } from "react";
  * sideways-glancing eyes, hiding in front of a second violet bubble that holds
  * the question mark. Two bubbles = same friends, different questions.
  */
+export type MascotMood = "sly" | "shocked";
 export function Mascot({
   size = 120,
   className = "",
   animated = true,
+  mood = "sly",
 }: {
   size?: number;
   className?: string;
   animated?: boolean;
+  /** sly: half-lidded sideways glance. shocked: wide eyes, open mouth. */
+  mood?: MascotMood;
 }) {
+  const shocked = mood === "shocked";
   const id = useId().replace(/:/g, "");
   return (
     <svg
-      className={`mascot ${animated ? "is-animated" : ""} ${className}`}
+      className={`mascot mood-${mood} ${animated ? "is-animated" : ""} ${className}`}
       width={size}
       height={size * (100 / 120)}
       viewBox="0 0 120 100"
@@ -65,30 +70,57 @@ export function Mascot({
           <ellipse cx="32" cy="57" rx="11.5" ry="12" fill="#FAF7FF" />
           <ellipse cx="60" cy="57" rx="11.5" ry="12" fill="#FAF7FF" />
           <g className="mascot-pupils">
-            <circle cx="37" cy="60" r="5.8" fill="#1B0F35" />
-            <circle cx="65" cy="60" r="5.8" fill="#1B0F35" />
-            <circle cx="39" cy="58" r="1.7" fill="#FFF" />
-            <circle cx="67" cy="58" r="1.7" fill="#FFF" />
+            <circle
+              cx={shocked ? 32 : 37}
+              cy="57"
+              r={shocked ? 4.6 : 5.8}
+              fill="#1B0F35"
+            />
+            <circle
+              cx={shocked ? 60 : 65}
+              cy="57"
+              r={shocked ? 4.6 : 5.8}
+              fill="#1B0F35"
+            />
+            {!shocked && <circle cx="39" cy="55" r="1.7" fill="#FFF" />}
+            {!shocked && <circle cx="67" cy="55" r="1.7" fill="#FFF" />}
           </g>
           {/* Half-lowered lids: the suspicious squint. */}
-          <path d="M19.5 54a12.5 12.5 0 0 1 25 0Z" fill="#D92A7E" />
-          <path d="M47.5 54a12.5 12.5 0 0 1 25 0Z" fill="#D92A7E" />
+          {!shocked && (
+            <path d="M19.5 54a12.5 12.5 0 0 1 25 0Z" fill="#D92A7E" />
+          )}
+          {!shocked && (
+            <path d="M47.5 54a12.5 12.5 0 0 1 25 0Z" fill="#D92A7E" />
+          )}
         </g>
         <path
           className="mascot-brow"
-          d="M49 37.5q10-5 21 1"
+          d={shocked ? "M48 34q10-6 22 0" : "M49 37.5q10-5 21 1"}
           fill="none"
           stroke="#1B0F35"
           strokeWidth="3.6"
           strokeLinecap="round"
         />
-        <path
-          d="M40 75q6 3 12 0"
-          fill="none"
-          stroke="#1B0F35"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
+        {shocked ? (
+          <ellipse cx="46" cy="76" rx="4.5" ry="5.5" fill="#1B0F35" />
+        ) : (
+          <path
+            d="M40 75q6 3 12 0"
+            fill="none"
+            stroke="#1B0F35"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        )}
+        {shocked && (
+          <path
+            d="M20 34q8-6 18-2"
+            fill="none"
+            stroke="#1B0F35"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+          />
+        )}
       </g>
     </svg>
   );

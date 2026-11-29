@@ -18,6 +18,13 @@ import { LanguageToggle } from "./components/ui/LanguageToggle";
 import { ConfirmSheet, Sheet } from "./components/ui/Sheet";
 import { useRoom } from "./hooks/useRoom";
 import { useKeyboardViewport } from "./hooks/useViewport";
+import { TopActionContext } from "./hooks/useTopAction";
+import type { TopAction } from "./hooks/useTopAction";
+import {
+  LOCAL_STORAGE_KEY,
+  resetLocalSetup,
+  restoreLocalGame,
+} from "./lib/local";
 import { configured, emulator } from "./lib/firebase";
 import { defaultSettings } from "./lib/game";
 import { localeDirection, translate } from "./lib/i18n";
@@ -82,7 +89,10 @@ export default function App() {
   const [confirm, setConfirm] = useState<{
     text: string;
     run: () => Promise<void>;
+    confirmLabel?: StringKey;
+    cancelLabel?: StringKey;
   } | null>(null);
+  const [topAction, setTopAction] = useState<TopAction | null>(null);
   const view = useRoom(roomCode, setError);
   const { meta, me, host, connected, count } = view;
 
@@ -167,6 +177,15 @@ export default function App() {
       }
     />
   );
+  const savedGame = (() => {
+    if (roomCode || screen !== "home") return null;
+    try {
+      const game = restoreLocalGame(sessionStorage.getItem(LOCAL_STORAGE_KEY));
+      return game && game.phase !== "setup" ? game : null;
+    } catch {
+      return null;
+    }
+  })();
   let content: ReactNode;
   let viewKey: string = screen;
   if (roomCode) {
@@ -258,6 +277,19 @@ export default function App() {
     content = (
       <Home
         locale={locale}
+        savedGame={savedGame}
+        onNewGame={() => {
+          if (savedGame)
+            try {
+              sessionStorage.setItem(
+                LOCAL_STORAGE_KEY,
+                JSON.stringify(resetLocalSetup(savedGame)),
+              );
+            } catch {
+              /* Storage is optional. */
+            }
+          go("local");
+        }}
         onLocal={() => go("local")}
         onOnline={() => setSheet("online")}
         onHelp={() => setSheet("how")}
@@ -341,16 +373,41 @@ export default function App() {
               </IconButton>
             ) : roomCode ? (
               <IconButton
-                label={t("leave")}
+                label={t("leaveGame")}
+                className="leave-btn"
                 onClick={() =>
-                  ask(t("leaveConfirm"), async () => {
-                    if (!host && connected)
-                      await api.removePlayer(roomCode, view.uid);
-                    exit();
+                  setConfirm({
+                    text: t("leaveConfirm"),
+                    confirmLabel: "leaveGame",
+                    cancelLabel: "keepPlaying",
+                    run: async () => {
+                      if (!host && connected)
+                        await api.removePlayer(roomCode, view.uid);
+                      exit();
+                    },
                   })
                 }
               >
                 <LogOut size={18} />
+              </IconButton>
+            ) : topAction?.kind === "leave" ? (
+              <IconButton
+                label={t("leaveGame")}
+                className="leave-btn"
+                onClick={() =>
+                  setConfirm({
+                    text: t("leaveGameConfirm"),
+                    confirmLabel: "leaveGame",
+                    cancelLabel: "keepPlaying",
+                    run: async () => go("home"),
+                  })
+                }
+              >
+                <LogOut size={18} />
+              </IconButton>
+            ) : topAction?.kind === "back" && topAction.run ? (
+              <IconButton label={t("back")} onClick={topAction.run}>
+                <ArrowLeft size={19} />
               </IconButton>
             ) : (
               <IconButton label={t("backHome")} onClick={() => go("home")}>
@@ -433,9 +490,11 @@ export default function App() {
             </div>
           )}
         </div>
-        <main key={viewKey} className="view">
-          {content}
-        </main>
+        <TopActionContext.Provider value={setTopAction}>
+          <main key={viewKey} className="view">
+            {content}
+          </main>
+        </TopActionContext.Provider>
         {sheet === "online" && (
           <Sheet
             title={t("onlineSheetTitle")}
@@ -498,8 +557,8 @@ export default function App() {
         {confirm && (
           <ConfirmSheet
             text={confirm.text}
-            confirmLabel={t("confirm")}
-            cancelLabel={t("cancel")}
+            confirmLabel={t(confirm.confirmLabel ?? "confirm")}
+            cancelLabel={t(confirm.cancelLabel ?? "cancel")}
             disabled={pending}
             onCancel={() => setConfirm(null)}
             onConfirm={() => {

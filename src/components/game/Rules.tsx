@@ -5,7 +5,6 @@ import { format, translate } from "../../lib/i18n";
 import type { StringKey } from "../../lib/i18n";
 import { localPool } from "../../lib/local";
 import type { LocalSettings } from "../../lib/local";
-import { MIN_PLAYERS_FOR_PLAYER_QUESTIONS } from "../../lib/pool";
 import { sound } from "../../lib/sound";
 import type { DifficultySetting, Locale, Settings } from "../../lib/types";
 import { CategoryGrid, ImpostorPicker } from "./SetupControls";
@@ -24,7 +23,6 @@ function ImpostorField<S extends Settings | LocalSettings>({
     <div className="field-group">
       <div className="field-title">
         <span>{t("impostors")}</span>
-        <small>{t("normalMajority")}</small>
       </div>
       <ImpostorPicker
         settings={settings}
@@ -124,9 +122,6 @@ export function LocalRules({
       <div className="field-group">
         <div className="field-title">
           <span>{t("topics")}</span>
-          {settings.capacity < MIN_PLAYERS_FOR_PLAYER_QUESTIONS && (
-            <small>{t("playerQuestionsNote")}</small>
-          )}
         </div>
         <div className="category-grid topic-grid">
           {topicGroups.map((g, i) => {
@@ -181,18 +176,9 @@ export function LocalSummary({
   settings: LocalSettings;
   locale: Locale;
 }) {
-  const t = (k: StringKey) => translate(locale, k);
   const n = localPool(settings).length;
   return (
     <span className="setup-summary">
-      <span>{format(locale, "summaryPlayers", { n: settings.capacity })}</span>
-      <span>
-        {settings.impostors === "random"
-          ? t("summaryRandom")
-          : settings.impostors === 1
-            ? t("summaryImpostor")
-            : format(locale, "summaryImpostors", { n: settings.impostors })}
-      </span>
       <span className={n ? "" : "empty"}>
         {format(locale, "poolCount", { n })}
       </span>

@@ -91,9 +91,10 @@ test("Pass & Play completes private turns, safe refresh, discussion, reveal and 
     animations: "disabled",
   });
   const first = await choosePrivate(page, "Alice");
+  // Big moment #1: the question card turns over.
   await expect(page.locator(".question-card")).toHaveCSS(
     "animation-name",
-    "cardTurn",
+    "bigReveal",
   );
   await answerPrivate(page, "Unsubmitted private draft");
   await page.reload();
@@ -262,6 +263,58 @@ test("Pass & Play has one language choice, seven players, paged reveals and Dutc
       .getByRole("group", { name: "Impostors", exact: true })
       .getByRole("button", { name: "1", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+});
+
+test("setup back goes one step back; leaving a game asks first and Home offers continue or new", async ({
+  page,
+}) => {
+  await page.goto("./?mode=local");
+  await fillLocalNames(page, ["Ann", "Ben", "Cy"]);
+  await localOptions(page);
+  // The top-left button is a real back button during setup.
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Player 1" })).toHaveValue(
+    "Ann",
+  );
+  await localOptions(page);
+  await page
+    .getByRole("button", { name: "Deal the questions", exact: true })
+    .click();
+  await choosePrivate(page, "Ann");
+  // During a game it becomes "Leave game", which asks for confirmation.
+  await expect(page.getByRole("button", { name: "Back" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Leave game", exact: true }).click();
+  await page.getByRole("button", { name: "Keep playing", exact: true }).click();
+  await expect(page.locator(".question")).toBeVisible();
+  await page.getByRole("button", { name: "Leave game", exact: true }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Leave game", exact: true })
+    .click();
+  // Home makes the choice obvious, and the private question is closed.
+  await expect(
+    page.getByRole("button", { name: "Continue game", exact: true }),
+  ).toBeVisible();
+  await expectScreenFit(page);
+  await page
+    .getByRole("button", { name: "Continue game", exact: true })
+    .click();
+  await expect(page.locator(".name-card")).toHaveCount(3);
+  await expect(page.locator(".question")).toHaveCount(0);
+  await page.getByRole("button", { name: "Leave game", exact: true }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Leave game", exact: true })
+    .click();
+  await page.getByRole("button", { name: "New game", exact: true }).click();
+  // A new game keeps the players and starts at setup.
+  await expect(page.getByRole("textbox", { name: "Player 1" })).toHaveValue(
+    "Ann",
+  );
+  await page.getByRole("button", { name: "Back home", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Continue game" })).toHaveCount(
+    0,
+  );
 });
 
 test("choosing one phone from an invitation preserves the local route on refresh", async ({

@@ -1,13 +1,14 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, LoaderCircle, X } from "lucide-react";
+import { ArrowRight, LoaderCircle, X } from "lucide-react";
 import { maxImpostors } from "../lib/game";
-import { format, translate } from "../lib/i18n";
+import { translate } from "../lib/i18n";
 import type { StringKey } from "../lib/i18n";
 import type { ImpostorSetting, Locale } from "../lib/types";
 import { CountRail, NameTag } from "../components/game/SetupControls";
 import { Button, IconButton } from "../components/ui/Button";
 import { Heading } from "../components/ui/Screen";
+import { useTopAction } from "../hooks/useTopAction";
 
 const NAMES_PER_PAGE = 4;
 
@@ -91,7 +92,12 @@ export function SetupFlow<S extends BaseSetup>({
     }
     setStep(1);
   }
-  const stepNumber = mode === "edit" ? 1 : step + 1;
+  // The app's top-left back button walks back through the setup steps.
+  const canGoBack = (step === 1 && mode !== "edit") || currentPage > 0;
+  useTopAction(canGoBack ? "back" : null, () => {
+    if (step === 1) setStep(0);
+    else setNamePage(currentPage - 1);
+  });
   return (
     <form
       className={`screen screen-setup setup-${mode}`}
@@ -111,9 +117,6 @@ export function SetupFlow<S extends BaseSetup>({
                 <i className={step >= 0 ? "on" : ""} />
                 <i className={step >= 1 ? "on" : ""} />
               </span>
-              <span>
-                {format(locale, "stepOf", { n: stepNumber, total: totalSteps })}
-              </span>
             </>
           )}
           {onCancel && (
@@ -124,21 +127,9 @@ export function SetupFlow<S extends BaseSetup>({
         </div>
         <div className="setup-page" key={`${step}-${currentPage}`}>
           {step === 0 ? (
-            <Heading
-              kicker={t(local ? "passPlay" : "onlineMode")}
-              title={t(local ? "localNames" : "hostStepTitle")}
-              sub={t(local ? "namesShortHint" : "hostStepSub")}
-            />
+            <Heading title={t(local ? "localNames" : "hostStepTitle")} />
           ) : (
-            <Heading
-              kicker={
-                mode === "edit"
-                  ? t("currentSetup")
-                  : t(local ? "passPlay" : "onlineMode")
-              }
-              title={t("rulesTitle")}
-              sub={summary}
-            />
+            <Heading title={t("rulesTitle")} sub={summary} />
           )}
           <div className="setup-scroll scroll-region">
             {step === 0 && !local && (
@@ -220,18 +211,6 @@ export function SetupFlow<S extends BaseSetup>({
         </div>
       </div>
       <div className="action-dock">
-        {(step === 1 && mode !== "edit") || currentPage > 0 ? (
-          <IconButton
-            label={t("previousStep")}
-            className="back-btn"
-            onClick={() => {
-              if (step === 1) setStep(0);
-              else setNamePage(currentPage - 1);
-            }}
-          >
-            <ArrowLeft size={20} />
-          </IconButton>
-        ) : null}
         <Button type="submit" disabled={pending || (step === 0 && !canAdvance)}>
           {pending && <LoaderCircle className="spin" size={18} />}
           {t(

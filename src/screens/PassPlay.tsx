@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowRight, Check, Lock, Settings2 } from "lucide-react";
-import { format, translate } from "../lib/i18n";
+import { ArrowRight, Check, Hand, Lock, Settings2 } from "lucide-react";
+import { translate } from "../lib/i18n";
 import type { StringKey } from "../lib/i18n";
 import {
   allLocalAnswered,
@@ -39,6 +39,7 @@ import { pageSlice } from "../lib/paging";
 import { Heading, Screen } from "../components/ui/Screen";
 import { ConfirmSheet } from "../components/ui/Sheet";
 import { SetupFlow } from "./SetupFlow";
+import { useTopAction } from "../hooks/useTopAction";
 
 const CARDS_PER_PAGE = 4;
 
@@ -143,6 +144,8 @@ export function PassPlay({
     setHandoff(false);
   }
   const roundLabel = `${t("round")} ${game.round}`;
+  // During a round the top-left button becomes "Leave game" (confirmed).
+  useTopAction(game.phase === "setup" ? null : "leave");
   const roster = players.map(([id, m]) => ({
     id,
     name: m.nickname,
@@ -217,7 +220,6 @@ export function PassPlay({
               <span className="stamp locked-stamp">{t("lockedStamp")}</span>
             </div>
             <h1>{t(allDone ? "localAllAnswered" : "localHandoffTitle")}</h1>
-            <p>{t(allDone ? "localAllAnsweredSub" : "localHandoffSub")}</p>
           </div>
         </Screen>
       );
@@ -225,11 +227,9 @@ export function PassPlay({
       content = (
         <SecretCard
           locale={locale}
-          roundLabel={roundLabel}
           name={player.nickname}
           slot={player.slot}
           coverTitle={t("localCoverTitle").replace("{name}", player.nickname)}
-          coverSub={t("localCoverSub")}
           question={revealed ? questionFor(game, selected) : null}
           answerType={set?.type ?? "word"}
           maxLength={MAX_WORD_ANSWER}
@@ -271,7 +271,6 @@ export function PassPlay({
           <Heading
             kicker={roundLabel}
             title={t("localCardsTitle")}
-            sub={t("localCardsSub")}
             aside={
               <IconButton
                 label={t("changeSetup")}
@@ -303,10 +302,7 @@ export function PassPlay({
               ))}
             </div>
             <span aria-live="polite">
-              {format(locale, "progressLocked", {
-                n: completed,
-                total: players.length,
-              })}
+              {completed}/{players.length}
             </span>
           </div>
           <div className="name-card-grid" key={view.current}>
@@ -336,7 +332,7 @@ export function PassPlay({
                         <Lock size={12} /> {t("doneShort")}
                       </>
                     ) : (
-                      t("localTurnReady")
+                      <Hand size={13} aria-hidden="true" />
                     )}
                   </span>
                   {locked && (
@@ -388,7 +384,6 @@ export function PassPlay({
       <VerdictReveal
         key={game.current.id}
         locale={locale}
-        round={game.round}
         normalQuestion={texts.normal}
         impostorQuestion={texts.impostor}
         type={set.type}

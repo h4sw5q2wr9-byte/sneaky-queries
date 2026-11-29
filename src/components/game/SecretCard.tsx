@@ -2,12 +2,13 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { Eye, EyeOff, Lock, LoaderCircle } from "lucide-react";
 import { MAX_ANSWER } from "../../lib/game";
-import { format, translate } from "../../lib/i18n";
+import { translate } from "../../lib/i18n";
 import type { StringKey } from "../../lib/i18n";
 import type { AnswerType, Locale } from "../../lib/types";
 import { AnswerInput } from "./AnswerInput";
 import type { PickablePlayer } from "./AnswerInput";
 import { sound } from "../../lib/sound";
+import { Mascot } from "../brand/Mascot";
 import { Avatar } from "../ui/Avatar";
 import { Button, IconButton } from "../ui/Button";
 import { Screen } from "../ui/Screen";
@@ -19,11 +20,9 @@ import { Screen } from "../ui/Screen";
  */
 export function SecretCard({
   locale,
-  roundLabel,
   name,
   slot,
   coverTitle,
-  coverSub,
   question,
   revealed,
   onReveal,
@@ -41,11 +40,9 @@ export function SecretCard({
   players,
 }: {
   locale: Locale;
-  roundLabel: string;
   name: string;
   slot: number;
   coverTitle: string;
-  coverSub: string;
   question: string | null;
   revealed: boolean;
   onReveal: () => void;
@@ -87,13 +84,10 @@ export function SecretCard({
         }
       >
         <div className="cover-head">
-          <Avatar slot={slot} size={52} className="pop-in" />
-          <div>
-            <div className="kicker">{roundLabel}</div>
-            <h1>{coverTitle}</h1>
-            <p>{coverSub}</p>
-          </div>
+          <Avatar slot={slot} size={56} />
+          <h1>{coverTitle}</h1>
         </div>
+        {/* A face-down card. Tapping it reveals, like the button below. */}
         <button
           type="button"
           className="sealed-card"
@@ -101,11 +95,7 @@ export function SecretCard({
           tabIndex={-1}
           onClick={onReveal}
         >
-          <span className="seal" aria-hidden="true">
-            <span>SQ</span>
-          </span>
-          <span className="sealed-label">{t("coverSeal")}</span>
-          <span className="sealed-hint">{t("tapToReveal")}</span>
+          <Lock size={56} strokeWidth={2.2} />
         </button>
         {manage}
       </Screen>
@@ -123,12 +113,18 @@ export function SecretCard({
           onSubmit();
         }}
       >
-        <div className="question-card flip-in">
+        {/* Big moment #1: the card turns over and the mascot peeks in. */}
+        <div className="question-card big-reveal">
           <div className="question-card-top">
-            <span className="question-badge">{t("privateLabel")}</span>
             <span className="question-who">
-              <Avatar slot={slot} size={26} />
-              {format(locale, "yourTurnName", { name })}
+              <Avatar slot={slot} size={28} />
+              {name}
+            </span>
+            <span className="question-mascot" aria-hidden="true">
+              <Mascot size={44} className="react-glance" />
+            </span>
+            <span className="question-private" aria-label={t("privateLabel")}>
+              <EyeOff size={16} />
             </span>
           </div>
           {question ? (
